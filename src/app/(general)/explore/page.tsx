@@ -84,15 +84,20 @@ export default async function ExplorePage({
   const parsed = parseSearchParams(rawParams, { pageSize: 12 });
   const searchResult = await executeCatalogSearch(parsed);
 
-  const featured = [
-    DIRECTORY_LISTINGS[0],
-    DIRECTORY_LISTINGS[6],
-    DIRECTORY_LISTINGS[12],
-    DIRECTORY_LISTINGS[18],
-  ].filter((item) => item !== undefined);
+  const pickBySlug = (slugs: readonly string[]) =>
+    slugs
+      .map((s) => DIRECTORY_LISTINGS.find((i) => i.slug === s))
+      .filter((item): item is NonNullable<typeof item> => item !== undefined);
+
+  const featured = pickBySlug([
+    "anilist",
+    "manga-plus",
+    "j-novel-club",
+    "genshin-impact",
+  ]);
 
   const popularCategories = ALL_CATEGORIES.slice(0, 8);
-  const recentSlots = DIRECTORY_LISTINGS.slice(-3);
+  const recentSlots = pickBySlug(["omoi", "balor-games", "infinity-nikki"]);
 
   return (
     <>
@@ -223,9 +228,9 @@ export default async function ExplorePage({
           <SectionHeading
             eyebrow="Editorial Selection"
             title="Featured Discoveries"
-            description="Illustrative directory slots demonstrating how verified official platforms will be spotlighted."
+            description="Verified real destinations selected across anime, manga, light novels, and games."
           />
-          <PreviewNoticeBanner message="All directory slots on this page are illustrative previews only — no live partnerships, ratings, or popularity claims are presented." />
+          <PreviewNoticeBanner message={`Showing ${DIRECTORY_LISTINGS.length} unique General (SFW) destinations from the canonical OtakuAtlas dataset (local JSON mode prior to Neon PostgreSQL connection).`} />
           <div className="grid gap-5 md:grid-cols-2">
             {featured.map((item) => (
               <FeaturedDirectoryCard key={item.id} item={item} />
@@ -263,9 +268,9 @@ export default async function ExplorePage({
       <SectionContainer className="border-t border-border-subtle">
         <PageContainer className="space-y-8">
           <SectionHeading
-            eyebrow="Guided Concepts"
+            eyebrow="Curated Guides"
             title="Curated Collections"
-            description="Editorial collection concepts planned for future database curation."
+            description="Editorial collections backed by live counts across our 22 General categories."
             action={
               <Link
                 href="/collections"
@@ -288,9 +293,9 @@ export default async function ExplorePage({
       <SectionContainer className="border-t border-border-subtle bg-bg-secondary/45">
         <PageContainer className="space-y-8">
           <SectionHeading
-            eyebrow="Fresh Slots"
-            title="Recently Added"
-            description="Preview slots prepared for future timestamped catalog additions."
+            eyebrow="Recently Checked"
+            title="Recently Verified Destinations"
+            description="Real destinations checked for live HTTPS availability and canonical domain updates (no fabricated publish dates)."
             action={
               <Link
                 href="/new"

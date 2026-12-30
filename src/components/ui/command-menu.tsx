@@ -515,7 +515,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                     ? "Live Catalog Search"
                     : source === "error"
                       ? "Search Unavailable"
-                      : "Illustrative Preview Mode"}
+                      : "Verified Directory Search"}
                 </p>
                 <button
                   type="button"

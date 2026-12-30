@@ -4,24 +4,61 @@ import { ArrowRight, Bookmark, Trash2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { OutlineButton } from "@/components/ui/button";
 import { useLocalBookmarks } from "@/hooks/use-local-bookmarks";
-import { DIRECTORY_LISTINGS } from "@/lib/data/directory";
 import { MOTION_DURATION, MOTION_EASE } from "@/lib/motion/config";
+import type { DirectoryListing } from "@/types/directory";
 import { DirectoryListingCard, PreviewNoticeBanner } from "./discovery-cards";
 
 export function BookmarksWorkspace() {
   const { savedIds, clear } = useLocalBookmarks();
-  const savedItems = DIRECTORY_LISTINGS.filter((item) =>
-    savedIds.includes(item.id),
-  );
+  const [loaded, setLoaded] = useState<{
+    key: string;
+    items: DirectoryListing[];
+  }>({ key: "", items: [] });
+
+  const idsKey = savedIds.join(",");
+
+  useEffect(() => {
+    if (!idsKey) return;
+
+    const controller = new AbortController();
+    fetch(`/api/catalog/lookup?ids=${encodeURIComponent(idsKey)}`, {
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : { items: [] }))
+      .then((data: { items?: DirectoryListing[] }) => {
+        if (!controller.signal.aborted) {
+          setLoaded({
+            key: idsKey,
+            items: Array.isArray(data.items) ? data.items : [],
+          });
+        }
+      })
+      .catch((err: unknown) => {
+        if (
+          !controller.signal.aborted &&
+          (err as { name?: string })?.name !== "AbortError"
+        ) {
+          setLoaded({ key: idsKey, items: [] });
+        }
+      });
+
+    return () => controller.abort();
+  }, [idsKey]);
+
+  const savedItems = idsKey
+    ? loaded.items.filter((item) => savedIds.includes(item.id))
+    : [];
+  const isLoading = Boolean(idsKey) && loaded.key !== idsKey && savedItems.length === 0;
 
   return (
     <div className="space-y-8">
-      <PreviewNoticeBanner message="Temporary local browser preview only. Saved slots live strictly in this browser's localStorage and do NOT sync across devices. Optional account sync is planned for a later phase." />
+      <PreviewNoticeBanner message="Local browser storage only prior to Neon PostgreSQL connection. Saved destinations live strictly in this browser's localStorage and do NOT sync across devices until accounts are enabled." />
 
       <AnimatePresence mode="wait">
-        {savedItems.length === 0 ? (
+        {savedIds.length === 0 ? (
           <motion.div
             key="empty"
             initial={{ opacity: 0, y: 12 }}
@@ -43,10 +80,10 @@ export function BookmarksWorkspace() {
               No saved worlds yet
             </h2>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-text-secondary">
-              Tap the bookmark icon on any preview card across Anime, Manga,
-              Novels, or Games to test saving entries locally in this browser.
-              Future optional accounts will unlock persistent cross-device
-              bookmarks and collections.
+              Tap the bookmark icon on any verified destination across Anime,
+              Manga, Novels, Games, Communities, or Tools to save it locally in
+              this browser. Optional accounts will unlock cross-device sync once
+              PostgreSQL is connected.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
@@ -64,6 +101,24 @@ export function BookmarksWorkspace() {
               </Link>
             </div>
           </motion.div>
+        ) : isLoading ? (
+          <motion.div
+            key="loading"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: MOTION_DURATION.micro }}
+            className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+            aria-busy="true"
+            aria-label="Loading saved destinations"
+          >
+            {savedIds.slice(0, 6).map((id) => (
+              <div
+                key={id}
+                className="h-56 animate-pulse rounded-xl border border-border-subtle bg-surface-card/60"
+              />
+            ))}
+          </motion.div>
         ) : (
           <motion.div
             key="saved"
@@ -77,7 +132,7 @@ export function BookmarksWorkspace() {
               <p className="inline-flex items-center gap-2 text-sm font-medium text-text-primary">
                 <Bookmark className="h-4 w-4 text-accent-mint" aria-hidden="true" />
                 <span className="oa-tabular">{savedItems.length}</span> locally
-                saved {savedItems.length === 1 ? "slot" : "slots"}
+                saved {savedItems.length === 1 ? "destination" : "destinations"}
               </p>
               <OutlineButton
                 size="sm"

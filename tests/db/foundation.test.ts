@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { describe, it } from "node:test";
 import { getTableConfig } from "drizzle-orm/pg-core";
 import {
@@ -29,6 +31,7 @@ import {
   COLLECTION_MEMBERSHIP_FIXTURES,
   EDITORIAL_PLACEMENT_FIXTURES,
 } from "../../src/db/seed/fixtures";
+import { loadCanonicalRealEntriesForImport } from "../../src/db/seed/import-catalog";
 import {
   catalogFilterSchema,
   catalogItemInputSchema,
@@ -220,6 +223,71 @@ describe("Seed Fixture Honesty & Idempotency", () => {
     }
     for (const placement of EDITORIAL_PLACEMENT_FIXTURES) {
       assert.ok(itemSlugs.has(placement.catalogSlug));
+    }
+  });
+});
+
+describe("Phase 13 Real Canonical Catalog Integrity", () => {
+  it("loads only validated, deduplicated, SFW-cleared real entries ready for idempotent import", () => {
+    const { taxonomy, entries, skippedUnpublished } =
+      loadCanonicalRealEntriesForImport();
+
+    assert.equal(taxonomy.length, 22);
+    assert.ok(entries.length >= 500, `Expected >= 500 published real entries, got ${entries.length}`);
+    assert.equal(skippedUnpublished, 0);
+
+    const taxonomySlugs = new Set(taxonomy.map((c) => c.slug));
+    const slugs = new Set<string>();
+    const ids = new Set<string>();
+
+    for (const entry of entries) {
+      assert.equal(slugs.has(entry.slug), false, `Duplicate slug: ${entry.slug}`);
+      assert.equal(ids.has(entry.id), false, `Duplicate id: ${entry.id}`);
+      slugs.add(entry.slug);
+      ids.add(entry.id);
+
+      assert.equal(entry.publicationDecision, "PUBLISHED");
+      assert.notEqual(entry.rightsStatus, "THIRD_PARTY_RIGHTS_UNVERIFIED");
+      assert.ok(
+        entry.sfwStatus === "SFW_VERIFIED" ||
+          entry.sfwStatus === "MIXED_WITH_DEFAULT_SFW_FILTER",
+        `Unsafe SFW status on published entry: ${entry.slug}`,
+      );
+      assert.ok(
+        entry.officialUrl.startsWith("https://"),
+        `Non-HTTPS officialUrl on ${entry.slug}: ${entry.officialUrl}`,
+      );
+      assert.ok(entry.evidenceUrls.length > 0, `Missing evidenceUrls on ${entry.slug}`);
+      assert.match(entry.lastVerifiedAt, /^\d{4}-\d{2}-\d{2}$/);
+      assert.ok(taxonomySlugs.has(entry.primaryCategory));
+      for (const cs of entry.categorySlugs) {
+        assert.ok(taxonomySlugs.has(cs), `Unknown categorySlug ${cs} on ${entry.slug}`);
+      }
+    }
+
+    // Ensure pending-review & user-requested unverified MTL sites are NOT published
+    const publishedDomains = new Set(entries.map((e) => e.normalizedDomain));
+    for (const held of ["wtr-lab.com", "wuxiabox.com", "fanmtl.com"]) {
+      assert.equal(
+        publishedDomains.has(held),
+        false,
+        `Held review-queue domain must not be published: ${held}`,
+      );
+    }
+
+    const pending = JSON.parse(
+      fs.readFileSync(
+        path.join(process.cwd(), "data/catalog/review-queue/pending-review.json"),
+        "utf8",
+      ),
+    ) as Array<{ normalizedDomain: string; publicationDecision: string }>;
+    for (const item of pending) {
+      assert.equal(item.publicationDecision, "PENDING_REVIEW");
+      assert.equal(
+        publishedDomains.has(item.normalizedDomain),
+        false,
+        `Pending item leaked into published entries: ${item.normalizedDomain}`,
+      );
     }
   });
 });

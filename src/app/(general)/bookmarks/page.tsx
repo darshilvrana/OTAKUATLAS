@@ -6,18 +6,18 @@ import { PageContainer, SectionContainer } from "@/components/layout/containers"
 export const metadata: Metadata = {
   title: "Your Saved Worlds",
   description:
-    "Preview your OtakuAtlas saved discoveries workspace. Local browser storage only in Phase 3 — optional cross-device sync arrives in Phase 7.",
+    "Manage your saved OtakuAtlas destinations locally in this browser. Optional accounts support cross-device sync once PostgreSQL is connected.",
   openGraph: {
     title: "Your Saved Worlds | OtakuAtlas",
     description:
-      "Preview your OtakuAtlas saved discoveries workspace. Local browser storage only in Phase 3 — optional cross-device sync arrives in Phase 7.",
+      "Manage your saved OtakuAtlas destinations locally in this browser. Optional accounts support cross-device sync once PostgreSQL is connected.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Your Saved Worlds | OtakuAtlas",
     description:
-      "Preview your OtakuAtlas saved discoveries workspace. Local browser storage only in Phase 3 — optional cross-device sync arrives in Phase 7.",
+      "Manage your saved OtakuAtlas destinations locally in this browser. Optional accounts support cross-device sync once PostgreSQL is connected.",
   },
 };
 

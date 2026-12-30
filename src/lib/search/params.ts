@@ -65,6 +65,9 @@ export const searchParamsSchema = z.object({
   genre: safeFilterToken.optional(),
   tag: safeFilterToken.optional(),
   platform: safeFilterToken.optional(),
+  serviceType: safeFilterToken.optional(),
+  language: safeFilterToken.optional(),
+  region: safeFilterToken.optional(),
   pricing: safeFilterToken.optional(),
   registration: safeFilterToken.optional(),
   playMode: safeFilterToken.optional(),
@@ -157,6 +160,12 @@ export function parseSearchParams(
   const tag = overrides.tag ?? safeParseField(safeFilterToken, first("tag"));
   const platform =
     overrides.platform ?? safeParseField(safeFilterToken, first("platform"));
+  const serviceType =
+    overrides.serviceType ?? safeParseField(safeFilterToken, first("serviceType"));
+  const language =
+    overrides.language ?? safeParseField(safeFilterToken, first("language"));
+  const region =
+    overrides.region ?? safeParseField(safeFilterToken, first("region"));
   const pricing =
     overrides.pricing ?? safeParseField(safeFilterToken, first("pricing"));
   const registration =
@@ -202,6 +211,9 @@ export function parseSearchParams(
     ...(genre ? { genre } : {}),
     ...(tag ? { tag } : {}),
     ...(platform ? { platform } : {}),
+    ...(serviceType ? { serviceType } : {}),
+    ...(language ? { language } : {}),
+    ...(region ? { region } : {}),
     ...(pricing ? { pricing } : {}),
     ...(registration ? { registration } : {}),
     ...(playMode ? { playMode } : {}),
@@ -228,6 +240,9 @@ export function serializeSearchParams(
   if (state.genre) sp.set("genre", state.genre);
   if (state.tag) sp.set("tag", state.tag);
   if (state.platform) sp.set("platform", state.platform);
+  if (state.serviceType) sp.set("serviceType", state.serviceType);
+  if (state.language) sp.set("language", state.language);
+  if (state.region) sp.set("region", state.region);
   if (state.pricing) sp.set("pricing", state.pricing);
   if (state.registration) sp.set("registration", state.registration);
   if (state.playMode) sp.set("playMode", state.playMode);
@@ -289,13 +304,16 @@ export function scoreListingMatch(
   const q = normalizedQuery.toLowerCase();
   const title = item.name.toLowerCase();
   const slug = item.slug.toLowerCase();
+  const alt = (item.alternativeTitles ?? []).join(" ").toLowerCase();
   const body =
-    `${item.category} ${item.subcategory} ${item.description} ${item.features.join(" ")} ${item.supportedPlatforms.join(" ")} ${item.genre ?? ""}`.toLowerCase();
+    `${alt} ${item.normalizedDomain ?? ""} ${item.serviceType ?? ""} ${item.category} ${(item.categories ?? []).join(" ")} ${item.subcategory} ${item.description} ${(item.tags ?? []).join(" ")} ${item.features.join(" ")} ${item.supportedPlatforms.join(" ")} ${item.supportedLanguages.join(" ")} ${(item.supportedRegions ?? []).join(" ")} ${item.genre ?? ""}`.toLowerCase();
 
   if (title === q) return 100;
   if (title.startsWith(q)) return 80;
   if (title.includes(q)) return 65;
+  if (alt && alt.includes(q)) return 60;
   if (slug.includes(q)) return 55;
+  if (item.normalizedDomain && item.normalizedDomain.includes(q)) return 52;
   if (body.includes(q)) return 40;
 
   const queryTokens = q.split(/\s+/).filter(Boolean);
@@ -350,6 +368,9 @@ export function buildEmptyFacets(): SearchFacets {
     genres: [],
     tags: [],
     platforms: [],
+    serviceTypes: [],
+    languages: [],
+    regions: [],
     pricingModels: [],
     registrationOptions: [],
     playModes: [],
@@ -374,9 +395,21 @@ export function searchPreviewListings(
   const genres = new Map<string, { label: string; count: number }>();
   const tags = new Map<string, { label: string; count: number }>();
   const platforms = new Map<string, { label: string; count: number }>();
+  const serviceTypes = new Map<string, { label: string; count: number }>();
+  const languages = new Map<string, { label: string; count: number }>();
+  const regions = new Map<string, { label: string; count: number }>();
   const pricingModels = new Map<string, { label: string; count: number }>();
   const registrationOptions = new Map<string, { label: string; count: number }>();
   const playModes = new Map<string, { label: string; count: number }>();
+
+  const formatSlugLabel = (s: string) =>
+    s
+      .split("-")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ")
+      .replace(/\bRpgs\b/, "RPGs")
+      .replace(/\bMmorpgs\b/, "MMORPGs")
+      .replace(/\bPc\b/, "PC");
 
   for (const item of allListings) {
     const ct = REALM_TO_CONTENT[item.realm];
@@ -384,10 +417,32 @@ export function searchPreviewListings(
     bump(contentTypes, ct, item.realm.charAt(0).toUpperCase() + item.realm.slice(1));
   }
   for (const item of scopedBase) {
-    bump(categories, slugifyFilterValue(item.category), item.category);
+    const catSlugs =
+      item.categories && item.categories.length > 0
+        ? item.categories
+        : [slugifyFilterValue(item.category)];
+    for (const cSlug of new Set(catSlugs)) {
+      const label =
+        cSlug === slugifyFilterValue(item.category)
+          ? item.category
+          : formatSlugLabel(cSlug);
+      bump(categories, cSlug, label);
+    }
     if (item.genre) bump(genres, slugifyFilterValue(item.genre), item.genre);
+    for (const t of new Set(item.tags ?? [])) {
+      bump(tags, slugifyFilterValue(t), t);
+    }
     for (const p of item.supportedPlatforms) {
       bump(platforms, slugifyFilterValue(p), p);
+    }
+    if (item.serviceType) {
+      bump(serviceTypes, slugifyFilterValue(item.serviceType), item.serviceType);
+    }
+    for (const lang of new Set(item.supportedLanguages)) {
+      bump(languages, slugifyFilterValue(lang), lang);
+    }
+    for (const reg of new Set(item.supportedRegions ?? [])) {
+      bump(regions, slugifyFilterValue(reg), reg);
     }
     bump(pricingModels, slugifyFilterValue(item.pricingModel), item.pricingModel);
     bump(
@@ -400,12 +455,14 @@ export function searchPreviewListings(
 
   const scored: Array<{ item: DirectoryListing; score: number }> = [];
   for (const item of scopedBase) {
-    if (
-      params.category &&
-      slugifyFilterValue(item.category) !== slugifyFilterValue(params.category) &&
-      slugifyFilterValue(item.subcategory) !== slugifyFilterValue(params.category)
-    ) {
-      continue;
+    if (params.category) {
+      const wanted = slugifyFilterValue(params.category);
+      const matchesPrimary = slugifyFilterValue(item.category) === wanted;
+      const matchesSub = slugifyFilterValue(item.subcategory) === wanted;
+      const matchesMulti = (item.categories ?? []).some(
+        (c) => slugifyFilterValue(c) === wanted,
+      );
+      if (!matchesPrimary && !matchesSub && !matchesMulti) continue;
     }
     if (
       params.genre &&
@@ -413,10 +470,40 @@ export function searchPreviewListings(
     ) {
       continue;
     }
+    if (params.tag) {
+      const wantedTag = slugifyFilterValue(params.tag);
+      const hasTag =
+        (item.tags ?? []).some((t) => slugifyFilterValue(t) === wantedTag) ||
+        item.features.some((f) => slugifyFilterValue(f) === wantedTag);
+      if (!hasTag) continue;
+    }
     if (
       params.platform &&
       !item.supportedPlatforms.some(
         (p) => slugifyFilterValue(p) === slugifyFilterValue(params.platform!),
+      )
+    ) {
+      continue;
+    }
+    if (
+      params.serviceType &&
+      (!item.serviceType ||
+        slugifyFilterValue(item.serviceType) !== slugifyFilterValue(params.serviceType))
+    ) {
+      continue;
+    }
+    if (
+      params.language &&
+      !item.supportedLanguages.some(
+        (l) => slugifyFilterValue(l) === slugifyFilterValue(params.language!),
+      )
+    ) {
+      continue;
+    }
+    if (
+      params.region &&
+      !(item.supportedRegions ?? []).some(
+        (r) => slugifyFilterValue(r) === slugifyFilterValue(params.region!),
       )
     ) {
       continue;
@@ -489,6 +576,9 @@ export function searchPreviewListings(
       genres: buildFacetOptions(genres),
       tags: buildFacetOptions(tags),
       platforms: buildFacetOptions(platforms),
+      serviceTypes: buildFacetOptions(serviceTypes),
+      languages: buildFacetOptions(languages),
+      regions: buildFacetOptions(regions),
       pricingModels: buildFacetOptions(pricingModels),
       registrationOptions: buildFacetOptions(registrationOptions),
       playModes: buildFacetOptions(playModes),
@@ -514,7 +604,9 @@ export function suggestPreviewCatalog(
       title: item.name,
       subtitle: `${item.category} · ${item.pricingModel}`,
       realm: item.realm,
-      href: `/${item.realm}?q=${encodeURIComponent(item.name)}`,
+      href: item.isRealDirectory
+        ? `/item/${item.slug}`
+        : `/${item.realm}?q=${encodeURIComponent(item.name)}`,
     }));
 
   const cats = allCategories

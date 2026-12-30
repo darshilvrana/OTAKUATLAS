@@ -45,6 +45,17 @@ export default async function CatalogItemDetailPage({
     if (!preview) notFound();
 
     const similar = await getSimilarRecommendationsForItem(preview.id, { limit: 3 });
+    const safeHref = preview.officialUrl
+      ? getSafeExternalHref(preview.officialUrl)
+      : null;
+
+    const realmHref =
+      preview.realm === "anime" ||
+      preview.realm === "manga" ||
+      preview.realm === "novels" ||
+      preview.realm === "games"
+        ? `/${preview.realm}`
+        : "/explore";
 
     return (
       <>
@@ -52,32 +63,180 @@ export default async function CatalogItemDetailPage({
           variant="editorial"
           breadcrumbs={[
             { label: "Home", href: "/" },
-            { label: preview.realm, href: `/${preview.realm}` },
+            { label: preview.realm, href: realmHref },
             { label: preview.name },
           ]}
-          eyebrow={preview.subcategory}
+          eyebrow={preview.serviceType ?? preview.subcategory}
           title={preview.name}
           description={preview.description}
+          actions={
+            safeHref ? (
+              <a
+                href={safeHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-brand-primary px-5 text-sm font-medium text-text-on-brand hover:bg-brand-primary-hover"
+              >
+                Visit Official Website
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            ) : undefined
+          }
         />
 
         <SectionContainer>
           <PageContainer className="space-y-10">
-            <PreviewNoticeBanner message="DATABASE_URL is not configured — showing an illustrative preview slot. Reviews, ratings, and reports require PostgreSQL." />
+            {preview.isRealDirectory ? (
+              <PreviewNoticeBanner message="Verified destination loaded from the canonical OtakuAtlas directory dataset (local JSON mode prior to Neon PostgreSQL connection). User reviews, ratings, and reports require PostgreSQL." />
+            ) : (
+              <PreviewNoticeBanner message="DATABASE_URL is not configured — showing an illustrative preview slot. Reviews, ratings, and reports require PostgreSQL." />
+            )}
 
-            <Card className="space-y-4 p-6">
+            <Card className="space-y-5 p-6">
               <div className="flex flex-wrap gap-2">
-                <Badge variant="neutral">Illustrative Preview</Badge>
+                {preview.isRealDirectory ? (
+                  <Badge
+                    variant={
+                      preview.verificationStatus === "verified" ? "mint" : "warning"
+                    }
+                  >
+                    {preview.verificationStatus === "verified"
+                      ? "Live Verified"
+                      : "Manual Verification Required"}
+                  </Badge>
+                ) : (
+                  <Badge variant="neutral">Illustrative Preview</Badge>
+                )}
                 <Badge variant="cyan">{preview.pricingModel}</Badge>
-                <Badge variant="violet">Account: {preview.registrationRequired}</Badge>
+                <Badge variant="violet">
+                  Account: {preview.registrationRequired}
+                </Badge>
+                {preview.rightsStatus && (
+                  <Badge variant="brand">
+                    {preview.rightsStatus.replace(/_/g, " ")}
+                  </Badge>
+                )}
+                {preview.sfwStatus && (
+                  <Badge variant="mint">
+                    {preview.sfwStatus.replace(/_/g, " ")}
+                  </Badge>
+                )}
               </div>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-text-secondary">
-                <MonitorSmartphone className="h-4 w-4 text-text-muted" aria-hidden="true" />
+
+              {preview.fullDescription && (
+                <p className="whitespace-pre-wrap text-sm leading-relaxed text-text-secondary">
+                  {preview.fullDescription}
+                </p>
+              )}
+
+              <dl className="grid gap-4 border-t border-border-subtle pt-4 text-xs sm:grid-cols-2 lg:grid-cols-3">
+                {preview.normalizedDomain && (
+                  <div>
+                    <dt className="text-text-muted">Canonical Domain</dt>
+                    <dd className="mt-0.5 font-mono font-medium text-text-primary">
+                      {preview.normalizedDomain}
+                    </dd>
+                  </div>
+                )}
+                {preview.lastCheckedAt && (
+                  <div>
+                    <dt className="text-text-muted">Last Verified</dt>
+                    <dd className="mt-0.5 font-mono font-medium text-text-primary">
+                      {preview.lastCheckedAt}
+                    </dd>
+                  </div>
+                )}
+                {preview.supportedRegions && preview.supportedRegions.length > 0 && (
+                  <div>
+                    <dt className="text-text-muted">Supported Regions</dt>
+                    <dd className="mt-0.5 font-medium text-text-primary">
+                      {preview.supportedRegions.join(", ")}
+                    </dd>
+                  </div>
+                )}
+                {preview.supportedLanguages.length > 0 && (
+                  <div>
+                    <dt className="text-text-muted">Languages</dt>
+                    <dd className="mt-0.5 font-medium text-text-primary">
+                      {preview.supportedLanguages.join(", ")}
+                    </dd>
+                  </div>
+                )}
+                {preview.pricingNote && (
+                  <div className="sm:col-span-2">
+                    <dt className="text-text-muted">Pricing Note</dt>
+                    <dd className="mt-0.5 font-medium text-text-primary">
+                      {preview.pricingNote}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+
+              <div className="flex flex-wrap items-center gap-2 border-t border-border-subtle pt-4 text-xs text-text-secondary">
+                <MonitorSmartphone
+                  className="h-4 w-4 text-text-muted"
+                  aria-hidden="true"
+                />
                 {preview.supportedPlatforms.map((p) => (
-                  <span key={p} className="rounded border border-border-subtle bg-bg-secondary px-2 py-0.5 font-mono">
+                  <span
+                    key={p}
+                    className="rounded border border-border-subtle bg-bg-secondary px-2 py-0.5 font-mono"
+                  >
                     {p}
                   </span>
                 ))}
+                {(preview.categories ?? []).map((catSlug) => (
+                  <Link
+                    key={catSlug}
+                    href={`/explore?category=${encodeURIComponent(catSlug)}#results`}
+                    className="rounded-full border border-accent-cyan/30 bg-accent-cyan-soft px-2.5 py-0.5 font-mono text-[10px] text-accent-cyan hover:underline"
+                  >
+                    {catSlug}
+                  </Link>
+                ))}
               </div>
+
+              {preview.limitations.length > 0 && (
+                <div className="border-t border-border-subtle pt-4 text-xs">
+                  <p className="font-semibold text-text-primary">
+                    Verification & Scope Notes
+                  </p>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-4 text-text-secondary">
+                    {preview.limitations.map((lim) => (
+                      <li key={lim}>{lim}</li>
+                    ))}
+                    {preview.verificationNote && (
+                      <li>{preview.verificationNote}</li>
+                    )}
+                  </ul>
+                </div>
+              )}
+
+              {preview.evidenceUrls && preview.evidenceUrls.length > 0 && (
+                <div className="border-t border-border-subtle pt-4 text-xs">
+                  <p className="font-semibold text-text-primary">
+                    Source Evidence
+                  </p>
+                  <div className="mt-1.5 flex flex-wrap gap-3">
+                    {preview.evidenceUrls.map((ev) => {
+                      const evHref = getSafeExternalHref(ev);
+                      if (!evHref) return null;
+                      return (
+                        <a
+                          key={ev}
+                          href={evHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-mono text-[11px] text-accent-cyan hover:underline"
+                        >
+                          {evHref}
+                          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </Card>
 
             <ItemReviewsPanel
@@ -85,7 +244,11 @@ export default async function CatalogItemDetailPage({
               catalogTitle={preview.name}
               isLiveDatabase={false}
               isAuthenticated={Boolean(viewer)}
-              aggregate={{ approvedReviewCount: 0, ratedReviewCount: 0, averageRating: null }}
+              aggregate={{
+                approvedReviewCount: 0,
+                ratedReviewCount: 0,
+                averageRating: null,
+              }}
               reviews={[]}
               myReview={null}
             />
@@ -103,8 +266,12 @@ export default async function CatalogItemDetailPage({
                       <p className="font-mono text-[10px] text-text-muted uppercase">
                         {rec.item.subcategory}
                       </p>
-                      <h3 className="font-semibold text-text-primary">{rec.item.title}</h3>
-                      <p className="flex-1 text-xs text-text-secondary">{rec.primaryReason}</p>
+                      <h3 className="font-semibold text-text-primary">
+                        {rec.item.title}
+                      </h3>
+                      <p className="flex-1 text-xs text-text-secondary">
+                        {rec.primaryReason}
+                      </p>
                       <Link
                         href={`/item/${rec.item.slug}`}
                         className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-accent-cyan hover:underline"

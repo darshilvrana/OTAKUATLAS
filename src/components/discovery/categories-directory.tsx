@@ -5,10 +5,9 @@ import { useMemo, useState } from "react";
 import { SecondaryButton } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/feedback";
 import { SearchInput } from "@/components/ui/input";
-import { ALL_CATEGORIES } from "@/lib/data/directory";
 import { MOTION_SPRING } from "@/lib/motion/config";
 import { cn } from "@/lib/utils/cn";
-import type { CategoryGroup } from "@/types/directory";
+import type { CategoryGroup, DirectoryCategory } from "@/types/directory";
 import { DiscoveryCategoryTile } from "./discovery-cards";
 
 type FilterGroup = "All" | CategoryGroup;
@@ -27,10 +26,10 @@ const GROUP_ANCHORS: Record<CategoryGroup, string> = {
 };
 
 export function CategoriesDirectory({
-  categories = ALL_CATEGORIES,
+  categories,
 }: {
-  categories?: readonly import("@/types/directory").DirectoryCategory[];
-} = {}) {
+  categories: readonly DirectoryCategory[];
+}) {
   const [query, setQuery] = useState("");
   const [activeGroup, setActiveGroup] = useState<FilterGroup>("All");
 

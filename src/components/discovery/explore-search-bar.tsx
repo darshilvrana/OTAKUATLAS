@@ -127,7 +127,7 @@ export function ExploreSearchBar({ initialQuery = "" }: { initialQuery?: string 
                   <p className="mb-1.5 font-mono text-[10px] tracking-[0.12em] text-text-muted uppercase">
                     {suggestions.source === "database"
                       ? "Published Entries"
-                      : "Illustrative Slots"}
+                      : "Verified Directory"}
                   </p>
                   <ul className="space-y-1">
                     {suggestions.items.map((item) => (

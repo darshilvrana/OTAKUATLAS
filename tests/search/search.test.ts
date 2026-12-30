@@ -44,8 +44,33 @@ describe("Search across content types, typos, filters, sorting, and pagination",
 
   it("supports bounded typo tolerance in matching scorer", () => {
     const sample = DIRECTORY_LISTINGS[0]!;
-    assert.ok(scoreListingMatch(sample, "simulcst") > 0); // 1-char typo
+    assert.ok(scoreListingMatch(sample, "crunchyrll") > 0); // 1-char deletion typo
     assert.equal(scoreListingMatch(sample, "zzzzqqqqxxxx"), 0);
+  });
+
+  it("supports multi-category and service-type filtering on the real directory", () => {
+    const manhwa = searchPreviewListings(
+      DIRECTORY_LISTINGS,
+      parseSearchParams({ category: "manhwa-platforms", pageSize: "24" }),
+    );
+    assert.ok(manhwa.total >= 20, `Expected >= 20 manhwa entries, got ${manhwa.total}`);
+    assert.ok(
+      manhwa.items.every((item) => item.categories?.includes("manhwa-platforms")),
+    );
+    assert.ok(
+      manhwa.items.every((item) => item.officialUrl?.startsWith("https://")),
+    );
+
+    const streaming = searchPreviewListings(
+      DIRECTORY_LISTINGS,
+      parseSearchParams({ serviceType: "Official Streaming Service", pageSize: "24" }),
+    );
+    assert.ok(streaming.total > 0);
+    assert.ok(
+      streaming.items.every(
+        (item) => item.serviceType === "Official Streaming Service",
+      ),
+    );
   });
 
   it("combines filters with AND semantics and excludes unmatched items", () => {

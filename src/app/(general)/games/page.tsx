@@ -58,10 +58,9 @@ export default async function GamesPage({
   const searchResult = await executeCatalogSearch(parsed);
 
   const gameItems = getListingsByRealm("games");
-  const featured = [
-    gameItems.find((i) => i.id === "gm-rpg-slot"),
-    gameItems.find((i) => i.id === "gm-indie-slot"),
-  ].filter((item) => item !== undefined);
+  const featured = ["genshin-impact", "itch-io"]
+    .map((s) => gameItems.find((i) => i.slug === s))
+    .filter((i): i is NonNullable<typeof i> => i !== undefined);
 
   const gameCollections = DIRECTORY_COLLECTIONS.filter(
     (c) => c.realm === "games",
@@ -112,9 +111,9 @@ export default async function GamesPage({
           <SectionHeading
             eyebrow="Featured Worlds"
             title="Featured Games & Platforms"
-            description="Illustrative slots highlighting RPGs, indie showcases, storefronts, and companion tools."
+            description="Official game portals, storefronts, indie marketplaces, and developer hubs."
           />
-          <PreviewNoticeBanner message="No real-time player counts, review scores, or live rankings are claimed here. Entries represent typed illustrative slots ready for verified Phase 6 data." />
+          <PreviewNoticeBanner message="No player counts, ratings, or popularity scores are fabricated here. Listings come from the verified OtakuAtlas real directory dataset." />
           <div className="grid gap-5 md:grid-cols-2">
             {featured.map((item) => (
               <FeaturedDirectoryCard key={item.id} item={item} />
@@ -158,7 +157,7 @@ export default async function GamesPage({
           <SectionHeading
             eyebrow="Multi-Facet Filter"
             title="Explore Games, Communities & Tools"
-            description="Filter preview slots by PC, Android, iOS, Browser, Console, access model, play mode, and genre."
+            description="Filter verified PC, mobile, browser, RPG, gacha, MMORPG, visual novel, and indie game destinations."
           />
           <UrlCatalogBrowser
             basePath="/games"

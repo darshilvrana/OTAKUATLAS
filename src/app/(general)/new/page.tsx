@@ -62,7 +62,7 @@ export default async function NewDiscoveriesPage() {
       <SectionContainer>
         <PageContainer className="space-y-8">
           {data.source === "preview" && (
-            <PreviewNoticeBanner message="DATABASE_URL is not configured — showing illustrative slots. No publication or creation dates are fabricated." />
+            <PreviewNoticeBanner message="DATABASE_URL is not configured — showing recently checked real destinations with real verification dates. Database creation/update timestamps remain unset until Neon PostgreSQL connects." />
           )}
 
           {data.source === "error" ? (

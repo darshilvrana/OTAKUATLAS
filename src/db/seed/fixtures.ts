@@ -164,14 +164,17 @@ export function buildTagFixtures(): SimpleTaxonomyFixture[] {
 export function buildCatalogFixtures(): CatalogItemInput[] {
   return DIRECTORY_LISTINGS.map((item) => {
     const contentType = REALM_TO_CONTENT_TYPE[item.realm] ?? "ANIME";
-    const categorySlug = toSlug(item.category);
+    const categorySlugs =
+      item.categories && item.categories.length > 0
+        ? [...item.categories]
+        : [toSlug(item.category)];
 
     return {
       slug: item.slug,
       title: item.name,
-      alternativeTitles: [],
+      alternativeTitles: [...(item.alternativeTitles ?? [])],
       shortDescription: item.description.slice(0, 320),
-      description: item.description,
+      description: item.fullDescription ?? item.description,
       contentType,
       status: "PUBLISHED",
       pricingModel: PRICING_MAP[item.pricingModel] ?? "FREE",
@@ -192,7 +195,7 @@ export function buildCatalogFixtures(): CatalogItemInput[] {
       isFixture: true,
       releaseDate: null,
       publicationDate: null,
-      categorySlugs: [categorySlug],
+      categorySlugs,
       tagSlugs: item.features.map(toSlug),
       genreSlugs: item.genre ? [toSlug(item.genre)] : [],
       platformSlugs: item.supportedPlatforms.map(toSlug),
@@ -221,37 +224,37 @@ export function buildCollectionFixtures(): CollectionInput[] {
 export const EDITORIAL_PLACEMENT_FIXTURES = [
   {
     sectionKey: "FEATURED_DISCOVERIES" as const,
-    catalogSlug: "simulcast-streaming-slot",
+    catalogSlug: "anilist",
     displayOrder: 0,
   },
   {
     sectionKey: "FEATURED_DISCOVERIES" as const,
-    catalogSlug: "official-manga-publisher-slot",
+    catalogSlug: "manga-plus",
     displayOrder: 1,
   },
   {
     sectionKey: "FEATURED_DISCOVERIES" as const,
-    catalogSlug: "serialized-web-novel-slot",
+    catalogSlug: "j-novel-club",
     displayOrder: 2,
   },
   {
     sectionKey: "FEATURED_DISCOVERIES" as const,
-    catalogSlug: "anime-rpg-universe-slot",
+    catalogSlug: "steam",
     displayOrder: 3,
   },
   {
     sectionKey: "TRENDING_EDITORIAL" as const,
-    catalogSlug: "anime-catalog-tracker-slot",
+    catalogSlug: "livechart",
     displayOrder: 0,
   },
   {
     sectionKey: "TRENDING_EDITORIAL" as const,
-    catalogSlug: "vertical-manhwa-platform-slot",
+    catalogSlug: "webtoon",
     displayOrder: 1,
   },
   {
     sectionKey: "NEW_DISCOVERIES" as const,
-    catalogSlug: "indie-game-collective-slot",
+    catalogSlug: "itch-io",
     displayOrder: 0,
   },
 ] as const;
@@ -262,34 +265,34 @@ export const COLLECTION_MEMBERSHIP_FIXTURES: ReadonlyArray<{
 }> = [
   {
     collectionSlug: "beginner-friendly-anime-destinations",
-    catalogSlugs: ["simulcast-streaming-slot", "anime-catalog-tracker-slot"],
+    catalogSlugs: ["crunchyroll", "anilist", "livechart"],
   },
   {
     collectionSlug: "explore-the-world-of-manhwa",
-    catalogSlugs: ["vertical-manhwa-platform-slot", "official-manga-publisher-slot"],
+    catalogSlugs: ["webtoon", "manga-plus"],
   },
   {
     collectionSlug: "discover-new-gaming-universes",
-    catalogSlugs: ["pc-game-storefront-slot", "persistent-mmorpg-slot", "instant-browser-game-slot"],
+    catalogSlugs: ["steam", "final-fantasy-xiv", "itch-io"],
   },
   {
     collectionSlug: "web-novel-discovery",
-    catalogSlugs: ["serialized-web-novel-slot", "official-light-novel-imprint-slot"],
+    catalogSlugs: ["royal-road", "kakuyomu", "j-novel-club"],
   },
   {
     collectionSlug: "anime-gaming-adventures",
-    catalogSlugs: ["anime-rpg-universe-slot", "visual-novel-showcase-slot"],
+    catalogSlugs: ["genshin-impact", "final-fantasy-xiv"],
   },
   {
     collectionSlug: "communities-for-entertainment-fans",
-    catalogSlugs: ["anime-discussion-community-slot", "reading-tracker-community-slot", "gaming-community-hub-slot"],
+    catalogSlugs: ["anilist", "pixiv", "backloggd"],
   },
   {
     collectionSlug: "discover-independent-games",
-    catalogSlugs: ["indie-game-collective-slot", "instant-browser-game-slot"],
+    catalogSlugs: ["itch-io", "steam"],
   },
   {
     collectionSlug: "digital-reading-destinations",
-    catalogSlugs: ["digital-comics-storefront-slot", "graphic-novel-archive-slot", "digital-books-store-slot"],
+    catalogSlugs: ["bookwalker-global", "google-play-books", "apple-books", "amazon-kindle"],
   },
 ];

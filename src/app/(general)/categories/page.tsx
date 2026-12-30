@@ -55,7 +55,7 @@ export default async function CategoriesPage() {
       <SectionContainer>
         <PageContainer className="space-y-6">
           {result.source === "preview" && (
-            <PreviewNoticeBanner message="DATABASE_URL is not configured — showing illustrative General taxonomy categories." />
+            <PreviewNoticeBanner message="DATABASE_URL is not configured — displaying all 22 General taxonomy categories backed by the verified OtakuAtlas directory dataset." />
           )}
 
           {result.source === "error" ? (

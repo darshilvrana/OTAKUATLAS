@@ -86,7 +86,7 @@ export function TrendingBoard({
           title="No editorial spotlight entries in this realm"
           description={
             isPreview
-              ? "No illustrative spotlight slots matched this filter."
+              ? "No curated spotlight entries matched this filter."
               : "No active editorial spotlight selections have been placed in this realm yet."
           }
         />

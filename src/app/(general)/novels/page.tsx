@@ -56,7 +56,9 @@ export default async function NovelsPage({
   const searchResult = await executeCatalogSearch(parsed);
 
   const novelItems = getListingsByRealm("novels");
-  const featured = novelItems.slice(0, 2);
+  const featured = ["j-novel-club", "royal-road"]
+    .map((s) => novelItems.find((i) => i.slug === s))
+    .filter((i): i is NonNullable<typeof i> => i !== undefined);
   const novelCollections = DIRECTORY_COLLECTIONS.filter(
     (c) => c.realm === "novels" || c.focusTags.includes("Novels") || c.focusTags.includes("Light Novels"),
   );
@@ -129,9 +131,9 @@ export default async function NovelsPage({
           <SectionHeading
             eyebrow="Curated Spotlight"
             title="Featured Story Platforms"
-            description="Illustrative slots representing licensed light novel imprints and serialized fiction destinations."
+            description="Official light novel imprints and established original web fiction communities."
           />
-          <PreviewNoticeBanner message="No novel content is scraped or hosted here. All future listings link directly to official publisher storefronts and author-authorized reading platforms." />
+          <PreviewNoticeBanner message="No novel text is scraped or hosted here. Unverified third-party machine-translation aggregators are held unpublished in our review queue pending licensing and SFW confirmation." />
           <div className="grid gap-5 md:grid-cols-2">
             {featured.map((item) => (
               <FeaturedDirectoryCard key={item.id} item={item} />
@@ -146,7 +148,7 @@ export default async function NovelsPage({
           <SectionHeading
             eyebrow="Interactive Directory"
             title="Explore Reading Formats & Tools"
-            description="Filter illustrative novel platform slots by format, language, device, access model, and account requirement."
+            description="Filter verified web novels, official light novel imprints, digital bookstores, and reading trackers by category, language, region, and access model."
           />
           <UrlCatalogBrowser
             basePath="/novels"

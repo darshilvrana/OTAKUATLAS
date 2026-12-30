@@ -8,7 +8,6 @@ import { useState } from "react";
 import { GhostButton } from "@/components/ui/button";
 import { Badge } from "@/components/ui/feedback";
 import { Dialog } from "@/components/ui/overlay";
-import { DIRECTORY_COLLECTIONS } from "@/lib/data/directory";
 import { MOTION_DURATION, MOTION_EASE, MOTION_SPRING } from "@/lib/motion/config";
 import { cn } from "@/lib/utils/cn";
 import type { DirectoryCollection, DiscoveryRealm } from "@/types/directory";
@@ -26,10 +25,10 @@ const REALMS: Array<{ id: FilterRealm; label: string }> = [
 ];
 
 export function CollectionsGallery({
-  collections = DIRECTORY_COLLECTIONS,
+  collections,
 }: {
-  collections?: readonly DirectoryCollection[];
-} = {}) {
+  collections: readonly DirectoryCollection[];
+}) {
   const [realm, setRealm] = useState<FilterRealm>("all");
   const [selected, setSelected] = useState<DirectoryCollection | null>(null);
 
@@ -101,7 +100,7 @@ export function CollectionsGallery({
         title={selected?.title ?? "Collection Preview"}
         description={
           selected
-            ? `${selected.category} · Editorial concept preview (no verified rankings or authors claimed)`
+            ? `${selected.category} · Curated from verified directory entries (no fabricated rankings or authors)`
             : undefined
         }
         size="lg"

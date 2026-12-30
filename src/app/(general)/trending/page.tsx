@@ -87,7 +87,7 @@ export default async function TrendingPage() {
           />
 
           {data.source === "preview" && (
-            <PreviewNoticeBanner message="DATABASE_URL is not configured — showing illustrative editorial preview slots. No visit counts, popularity scores, or live rankings are fabricated." />
+            <PreviewNoticeBanner message="DATABASE_URL is not configured — displaying editorial selections from the verified OtakuAtlas directory dataset. No visit counts, popularity scores, or live rankings are fabricated." />
           )}
 
           {data.source === "error" ? (

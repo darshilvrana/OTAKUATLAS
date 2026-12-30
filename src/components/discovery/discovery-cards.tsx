@@ -109,6 +109,25 @@ export function LocalBookmarkButton({
   );
 }
 
+function getRightsLabel(rights?: DirectoryListing["rightsStatus"]): string | null {
+  switch (rights) {
+    case "OFFICIAL_PUBLISHER":
+      return "Official Publisher";
+    case "LICENSED_DISTRIBUTOR":
+      return "Licensed";
+    case "OFFICIAL_STUDIO_OR_DEVELOPER":
+      return "Official Studio";
+    case "INDEPENDENT_CREATOR_PLATFORM":
+      return "Creator Platform";
+    case "COMMUNITY_PLATFORM":
+      return "Community";
+    case "REFERENCE_DATABASE":
+      return "Reference DB";
+    default:
+      return null;
+  }
+}
+
 export function DirectoryListingCard({
   item,
   showBookmark = true,
@@ -120,6 +139,7 @@ export function DirectoryListingCard({
 }) {
   const accent = ACCENT_STYLES[item.accent];
   const safeHref = item.officialUrl ? getSafeExternalHref(item.officialUrl) : null;
+  const rightsLabel = item.isRealDirectory ? getRightsLabel(item.rightsStatus) : null;
 
   return (
     <article
@@ -179,6 +199,11 @@ export function DirectoryListingCard({
             {platform}
           </span>
         ))}
+        {rightsLabel && (
+          <span className="rounded border border-border-subtle bg-surface-elevated px-2 py-0.5 font-mono text-[10px] text-text-muted">
+            {rightsLabel}
+          </span>
+        )}
       </div>
 
       <dl className="mt-4 grid grid-cols-2 gap-2 border-t border-border-subtle pt-3 text-[11px]">
@@ -194,13 +219,21 @@ export function DirectoryListingCard({
         </div>
       </dl>
 
-      <div className="mt-4 flex items-center justify-between border-t border-border-subtle pt-3">
-        <Badge variant={item.verificationStatus === "verified" ? "mint" : "neutral"}>
+      <div className="mt-4 flex items-center justify-between gap-2 border-t border-border-subtle pt-3">
+        <Badge
+          variant={
+            item.verificationStatus === "verified"
+              ? "mint"
+              : item.isRealDirectory
+                ? "warning"
+                : "neutral"
+          }
+        >
           {item.verificationStatus === "illustrative"
             ? "Illustrative Slot"
             : item.verificationStatus === "verified"
-              ? "Verified"
-              : "Pending Review"}
+              ? "Live Verified"
+              : "Manual Check"}
         </Badge>
         {safeHref ? (
           <a
@@ -233,6 +266,8 @@ export function FeaturedDirectoryCard({
   className?: string;
 }) {
   const accent = ACCENT_STYLES[item.accent];
+  const safeHref = item.officialUrl ? getSafeExternalHref(item.officialUrl) : null;
+  const rightsLabel = item.isRealDirectory ? getRightsLabel(item.rightsStatus) : null;
 
   return (
     <SpotlightSurface className="rounded-2xl">
@@ -243,41 +278,60 @@ export function FeaturedDirectoryCard({
           className,
         )}
       >
-      <span
-        aria-hidden="true"
-        className="oa-gradient-brand absolute inset-x-0 top-0 h-1"
-      />
-      <div className="flex items-start justify-between gap-3">
-        <Badge variant="gold">Featured Preview</Badge>
-        <LocalBookmarkButton listingId={item.id} listingName={item.name} />
-      </div>
-
-      <h3 className="mt-4 font-display text-xl font-semibold text-text-primary">
-        {item.name}
-      </h3>
-      <p className="mt-1 font-mono text-[11px] tracking-[0.12em] text-text-muted uppercase">
-        {item.category}
-      </p>
-      <p className="mt-3 flex-1 text-sm leading-relaxed text-text-secondary">
-        {item.description}
-      </p>
-
-      <div className="mt-4 flex flex-wrap gap-1.5">
-        {item.features.map((feat) => (
-          <Badge key={feat} variant="neutral">
-            {feat}
+        <span
+          aria-hidden="true"
+          className="oa-gradient-brand absolute inset-x-0 top-0 h-1"
+        />
+        <div className="flex items-start justify-between gap-3">
+          <Badge variant={item.isRealDirectory ? "cyan" : "gold"}>
+            {item.isRealDirectory
+              ? rightsLabel ?? "Curated Directory"
+              : "Featured Preview"}
           </Badge>
-        ))}
-      </div>
+          <LocalBookmarkButton listingId={item.id} listingName={item.name} />
+        </div>
 
-      <div className="mt-5 flex items-center justify-between border-t border-border-subtle pt-3.5 text-xs">
-        <span className="text-text-muted">
-          {item.pricingModel} · {item.registrationRequired} account
-        </span>
-        <span className="font-mono text-[10px] text-accent-gold uppercase">
-          Illustrative
-        </span>
-      </div>
+        <h3 className="mt-4 font-display text-xl font-semibold text-text-primary">
+          <Link href={`/item/${item.slug}`} className="hover:text-accent-cyan">
+            {item.name}
+          </Link>
+        </h3>
+        <p className="mt-1 font-mono text-[11px] tracking-[0.12em] text-text-muted uppercase">
+          {item.category}
+          {item.normalizedDomain ? ` · ${item.normalizedDomain}` : ""}
+        </p>
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-text-secondary">
+          {item.description}
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {item.features.map((feat) => (
+            <Badge key={feat} variant="neutral">
+              {feat}
+            </Badge>
+          ))}
+        </div>
+
+        <div className="mt-5 flex items-center justify-between gap-2 border-t border-border-subtle pt-3.5 text-xs">
+          <span className="text-text-muted">
+            {item.pricingModel} · {item.registrationRequired} account
+          </span>
+          {safeHref ? (
+            <a
+              href={safeHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-accent-cyan hover:underline"
+            >
+              Visit Official Site
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          ) : (
+            <span className="font-mono text-[10px] text-accent-gold uppercase">
+              Illustrative
+            </span>
+          )}
+        </div>
       </article>
     </SpotlightSurface>
   );
@@ -346,6 +400,7 @@ export function NewDirectoryCard({
         day: "numeric",
       })
     : null;
+  const safeHref = item.officialUrl ? getSafeExternalHref(item.officialUrl) : null;
 
   return (
     <article
@@ -357,21 +412,48 @@ export function NewDirectoryCard({
       <div className="flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] text-accent-mint uppercase">
           <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-          {formattedDate ?? "Date pending DB"}
+          {formattedDate ?? (item.lastCheckedAt ? `Checked ${item.lastCheckedAt}` : "Date pending DB")}
         </span>
-        <Badge variant={item.verificationStatus === "illustrative" ? "neutral" : "mint"}>
-          {item.verificationStatus === "illustrative" ? "Preview" : "Published"}
+        <Badge
+          variant={
+            item.verificationStatus === "verified"
+              ? "mint"
+              : item.isRealDirectory
+                ? "warning"
+                : "neutral"
+          }
+        >
+          {item.verificationStatus === "verified"
+            ? "Live Verified"
+            : item.isRealDirectory
+              ? "Manual Check"
+              : "Preview"}
         </Badge>
       </div>
       <h3 className="mt-3 font-display text-base font-semibold text-text-primary">
-        {item.name}
+        <Link href={`/item/${item.slug}`} className="hover:text-accent-cyan">
+          {item.name}
+        </Link>
       </h3>
       <p className="mt-1.5 flex-1 text-sm leading-relaxed text-text-secondary">
         {item.description}
       </p>
-      <div className="mt-4 flex items-center justify-between border-t border-border-subtle pt-3 text-xs">
-        <span className="text-text-muted">{item.category}</span>
-        <LocalBookmarkButton listingId={item.id} listingName={item.name} />
+      <div className="mt-4 flex items-center justify-between gap-2 border-t border-border-subtle pt-3 text-xs">
+        <span className="truncate text-text-muted">{item.category}</span>
+        <div className="flex items-center gap-2">
+          {safeHref && (
+            <a
+              href={safeHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-0.5 font-medium text-accent-cyan hover:underline"
+            >
+              Visit
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          )}
+          <LocalBookmarkButton listingId={item.id} listingName={item.name} />
+        </div>
       </div>
     </article>
   );

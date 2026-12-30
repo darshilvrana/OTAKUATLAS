@@ -20,9 +20,9 @@ export function CollectionsPreview() {
       <PageContainer className="space-y-9">
         <MotionReveal>
           <SectionHeading
-            eyebrow="Editorial Concepts"
+            eyebrow="Curated Guides"
             title="Curated Collections"
-            description="Planned discovery guides designed to connect with the future collections system — concept previews, not verified rankings."
+            description="Themed discovery guides linking directly to verified destinations across the directory — editorial selections, not traffic rankings."
           />
         </MotionReveal>
 

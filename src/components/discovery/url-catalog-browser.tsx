@@ -140,6 +140,24 @@ export function UrlCatalogBrowser({
       clear: () => navigate({ platform: undefined }),
     });
   }
+  if (result.applied.serviceType) {
+    activeFilters.push({
+      label: `Service: ${result.applied.serviceType}`,
+      clear: () => navigate({ serviceType: undefined }),
+    });
+  }
+  if (result.applied.language) {
+    activeFilters.push({
+      label: `Language: ${result.applied.language}`,
+      clear: () => navigate({ language: undefined }),
+    });
+  }
+  if (result.applied.region) {
+    activeFilters.push({
+      label: `Region: ${result.applied.region}`,
+      clear: () => navigate({ region: undefined }),
+    });
+  }
   if (result.applied.pricing) {
     activeFilters.push({
       label: `Access: ${result.applied.pricing}`,
@@ -187,7 +205,7 @@ export function UrlCatalogBrowser({
   return (
     <div className="space-y-6" aria-busy={isPending}>
       {result.source === "preview" && (
-        <PreviewNoticeBanner message="DATABASE_URL is not configured in this environment — displaying clearly marked illustrative preview slots with local filtering. No dates or popularity claims are fabricated." />
+        <PreviewNoticeBanner message="Serving the verified OtakuAtlas real directory dataset (local JSON mode prior to Neon PostgreSQL connection). Accounts, persistent reviews, and admin mutations remain disabled until DATABASE_URL is connected." />
       )}
 
       {/* Search & Combined Filter Toolbar */}
@@ -292,6 +310,53 @@ export function UrlCatalogBrowser({
             />
           )}
 
+          {facets.serviceTypes && facets.serviceTypes.length > 1 && (
+            <Select
+              label="Service type"
+              value={result.applied.serviceType ?? ""}
+              onChange={(e) =>
+                navigate({ serviceType: e.target.value || undefined })
+              }
+              options={[
+                { value: "", label: "All service types" },
+                ...facets.serviceTypes.map((o) => ({
+                  value: o.value,
+                  label: `${o.label} (${o.count})`,
+                })),
+              ]}
+            />
+          )}
+
+          {facets.languages && facets.languages.length > 1 && (
+            <Select
+              label="Language"
+              value={result.applied.language ?? ""}
+              onChange={(e) => navigate({ language: e.target.value || undefined })}
+              options={[
+                { value: "", label: "All languages" },
+                ...facets.languages.map((o) => ({
+                  value: o.value,
+                  label: `${o.label} (${o.count})`,
+                })),
+              ]}
+            />
+          )}
+
+          {facets.regions && facets.regions.length > 1 && (
+            <Select
+              label="Region"
+              value={result.applied.region ?? ""}
+              onChange={(e) => navigate({ region: e.target.value || undefined })}
+              options={[
+                { value: "", label: "All regions" },
+                ...facets.regions.map((o) => ({
+                  value: o.value,
+                  label: `${o.label} (${o.count})`,
+                })),
+              ]}
+            />
+          )}
+
           {facets.pricingModels.length > 1 && (
             <Select
               label="Access model"
@@ -375,7 +440,7 @@ export function UrlCatalogBrowser({
                 </span>{" "}
                 {result.source === "database"
                   ? `published ${result.total === 1 ? "entry" : "entries"}`
-                  : `illustrative ${result.total === 1 ? "slot" : "slots"}`}
+                  : `verified directory ${result.total === 1 ? "entry" : "entries"}`}
               </>
             )}
           </p>

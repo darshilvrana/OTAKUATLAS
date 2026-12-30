@@ -38,7 +38,7 @@ export function RecommendationsSection({
     >
       <PageContainer className="space-y-12">
         {bundle.source === "preview" && (
-          <PreviewNoticeBanner message="DATABASE_URL is not configured — sections below demonstrate deterministic scoring over illustrative preview slots. Guest recommendations are never personalized or based on fabricated traffic." />
+          <PreviewNoticeBanner message="Powered by the curated OtakuAtlas verified directory dataset (local JSON mode prior to Neon PostgreSQL connection). Guest suggestions are editorial and deterministic — never personalized or based on fabricated traffic." />
         )}
 
         {bundle.source === "error" ? (
@@ -130,13 +130,13 @@ export function RecommendationsSection({
                               /{rec.item.realm}
                             </span>
                             <Link
-                              href={`/${rec.item.realm}?q=${encodeURIComponent(rec.item.title)}`}
+                              href={`/item/${rec.item.slug}`}
                               className={cn(
                                 "inline-flex items-center gap-1 font-medium hover:underline",
                                 accent.text,
                               )}
                             >
-                              Explore
+                              Details
                               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </Link>
                           </div>

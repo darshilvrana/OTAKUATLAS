@@ -4,6 +4,11 @@
  */
 
 import type { PillarAccent } from "@/lib/data/home";
+import type {
+  OperationalStatus,
+  RightsStatus,
+  SfwStatus,
+} from "@/lib/catalog/schema";
 
 export type DiscoveryRealm = "anime" | "manga" | "novels" | "games" | "community" | "tools";
 
@@ -46,24 +51,39 @@ export interface DirectoryListing {
   id: string;
   slug: string;
   name: string;
+  alternativeTitles?: readonly string[];
   description: string;
+  fullDescription?: string;
   officialUrl: string | null;
+  normalizedDomain?: string;
   realm: DiscoveryRealm;
   category: string;
+  /** All canonical taxonomy category slugs this destination belongs to (deduplicated single record). */
+  categories?: readonly string[];
   subcategory: string;
+  serviceType?: string;
   logo: string | null;
   coverImage: string | null;
   monogram: string;
   accent: PillarAccent;
   supportedPlatforms: readonly PlatformAvailability[];
   supportedLanguages: readonly string[];
+  supportedRegions?: readonly string[];
   pricingModel: PricingModel;
+  pricingNote?: string | null;
   registrationRequired: RegistrationRequirement;
   playMode?: PlayMode;
   genre?: string;
+  tags?: readonly string[];
   features: readonly string[];
   limitations: readonly string[];
   verificationStatus: VerificationStatus;
+  rightsStatus?: RightsStatus;
+  sfwStatus?: SfwStatus;
+  operationalStatus?: OperationalStatus;
+  evidenceUrls?: readonly string[];
+  verificationNote?: string | null;
+  isRealDirectory?: boolean;
   lastCheckedAt: string | null;
   createdAt: string | null;
   updatedAt: string | null;

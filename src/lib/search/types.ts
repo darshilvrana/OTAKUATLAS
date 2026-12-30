@@ -18,6 +18,9 @@ export interface SearchParamsState {
   genre?: string;
   tag?: string;
   platform?: string;
+  serviceType?: string;
+  language?: string;
+  region?: string;
   pricing?: string;
   registration?: string;
   playMode?: string;
@@ -40,6 +43,9 @@ export interface SearchFacets {
   genres: SearchFacetOption[];
   tags: SearchFacetOption[];
   platforms: SearchFacetOption[];
+  serviceTypes?: SearchFacetOption[];
+  languages?: SearchFacetOption[];
+  regions?: SearchFacetOption[];
   pricingModels: SearchFacetOption[];
   registrationOptions: SearchFacetOption[];
   playModes: SearchFacetOption[];

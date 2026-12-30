@@ -53,9 +53,15 @@ export default async function AnimePage({
   const searchResult = await executeCatalogSearch(parsed);
 
   const animeItems = getListingsByRealm("anime");
-  const streaming = animeItems.filter((i) => i.subcategory === "Streaming");
-  const tools = animeItems.filter((i) => i.subcategory === "Tracking & Tools");
-  const communities = animeItems.filter((i) => i.subcategory === "Communities");
+  const streaming = animeItems
+    .filter((i) => i.categories?.includes("anime-streaming-platforms") && i.subcategory === "Streaming")
+    .slice(0, 4);
+  const tools = animeItems
+    .filter((i) => i.categories?.includes("anime-discovery-tools"))
+    .slice(0, 6);
+  const communities = animeItems
+    .filter((i) => i.categories?.includes("anime-communities"))
+    .slice(0, 3);
   const languages = getUniqueOptions(animeItems, (i) => i.supportedLanguages);
   const platforms = getUniqueOptions(animeItems, (i) => i.supportedPlatforms);
   const animeCollections = DIRECTORY_COLLECTIONS.filter(
@@ -135,9 +141,9 @@ export default async function AnimePage({
           <SectionHeading
             eyebrow="Spotlight"
             title="Featured Anime Platforms"
-            description="Illustrative slots showing how licensed anime services and companion hubs will be compared."
+            description="Official streaming services and regional distributors across global and Asian territories."
           />
-          <PreviewNoticeBanner message="Entries below are illustrative directory slots — real platform availability, regional licensing, and language coverage will be added after Phase 6 verification." />
+          <PreviewNoticeBanner message="Verified official anime destinations from the canonical OtakuAtlas dataset. Catalog availability varies by country; Cloudflare-gated sites are transparently flagged Manual Check rather than bypassed." />
           <div className="grid gap-5 md:grid-cols-2">
             {streaming.map((item) => (
               <FeaturedDirectoryCard key={item.id} item={item} />
@@ -152,7 +158,7 @@ export default async function AnimePage({
           <SectionHeading
             eyebrow="Interactive Directory"
             title="Filter Anime Destinations"
-            description="Filter preview slots by type, platform availability, language, pricing model, and account requirement."
+            description="Filter verified anime platforms, studios, calendars, trackers, and communities by platform, language, service type, region, and pricing."
           />
           <UrlCatalogBrowser
             basePath="/anime"
@@ -225,7 +231,7 @@ export default async function AnimePage({
               </h2>
             </div>
             <p className="mt-2 text-xs text-text-muted">
-              Supported values present in current preview slots (unverified until Phase 6).
+              Supported platforms present across verified anime entries.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {platforms.map((p) => (
@@ -244,7 +250,7 @@ export default async function AnimePage({
               </h2>
             </div>
             <p className="mt-2 text-xs text-text-muted">
-              Illustrative language tags — regional dub/sub claims are intentionally omitted until verified.
+              Languages present across verified anime destinations (regional sub/dub availability varies per title).
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {languages.map((l) => (

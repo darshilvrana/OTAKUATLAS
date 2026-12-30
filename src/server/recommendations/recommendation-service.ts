@@ -44,10 +44,30 @@ const getCachedRecommendationPool = unstable_cache(
  * Maps Phase 3 illustrative listings into `RecommendationCandidate` ONLY when
  * `DATABASE_URL` is absent. Dates remain null and bookmarkCount remains 0.
  */
+const EDITORIAL_SPOTLIGHT_SLUGS = new Set([
+  "manga-plus",
+  "anilist",
+  "webtoon",
+  "j-novel-club",
+  "steam",
+  "itch-io",
+  "genshin-impact",
+  "final-fantasy-xiv",
+  "backloggd",
+  "pixiv",
+  "royal-road",
+  "wuxiaworld",
+]);
+
 function buildPreviewCandidates(): RecommendationCandidate[] {
-  return DIRECTORY_LISTINGS.flatMap((item, idx) => {
+  return DIRECTORY_LISTINGS.flatMap((item) => {
     const contentType = REALM_TO_TYPE[item.realm];
     if (!contentType) return [];
+    const catIds =
+      item.categories && item.categories.length > 0
+        ? [...item.categories]
+        : [item.category];
+    const tagList = item.tags && item.tags.length > 0 ? item.tags : item.features;
     return [
       {
         id: item.id,
@@ -60,16 +80,16 @@ function buildPreviewCandidates(): RecommendationCandidate[] {
         monogram: item.monogram,
         accent: item.accent,
         status: "PUBLISHED" as const,
-        categoryIds: [item.category],
-        categoryNames: [item.category],
+        categoryIds: catIds,
+        categoryNames: catIds,
         genreIds: item.genre ? [item.genre] : [],
         genreNames: item.genre ? [item.genre] : [],
-        tagIds: item.features.slice(0, 3),
-        tagNames: item.features.slice(0, 3),
+        tagIds: tagList.slice(0, 5),
+        tagNames: tagList.slice(0, 5),
         platformIds: item.supportedPlatforms,
         platformNames: item.supportedPlatforms,
-        isEditorialFeatured: idx % 4 === 0,
-        isEditorialSpotlight: idx < 4,
+        isEditorialFeatured: EDITORIAL_SPOTLIGHT_SLUGS.has(item.slug),
+        isEditorialSpotlight: EDITORIAL_SPOTLIGHT_SLUGS.has(item.slug),
         bookmarkCount: 0,
         publishedAt: null,
         createdAt: null,

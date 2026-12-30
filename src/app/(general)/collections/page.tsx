@@ -11,18 +11,18 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Curated Collections",
   description:
-    "Explore thoughtfully planned OtakuAtlas editorial collection concepts spanning anime, manhwa, novels, gaming universes, and fan communities.",
+    "Explore thoughtfully curated OtakuAtlas collections with live destination counts across anime, manhwa, novels, gaming universes, and fan communities.",
   openGraph: {
     title: "Curated Collections | OtakuAtlas",
     description:
-      "Explore thoughtfully planned OtakuAtlas editorial collection concepts spanning anime, manhwa, novels, gaming universes, and fan communities.",
+      "Explore thoughtfully curated OtakuAtlas collections with live destination counts across anime, manhwa, novels, gaming universes, and fan communities.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Curated Collections | OtakuAtlas",
     description:
-      "Explore thoughtfully planned OtakuAtlas editorial collection concepts spanning anime, manhwa, novels, gaming universes, and fan communities.",
+      "Explore thoughtfully curated OtakuAtlas collections with live destination counts across anime, manhwa, novels, gaming universes, and fan communities.",
   },
 };
 
@@ -38,7 +38,7 @@ export default async function CollectionsPage() {
           { label: "Explore", href: "/explore" },
           { label: "Collections" },
         ]}
-        eyebrow="Editorial Gallery · 8 Concepts"
+        eyebrow="Editorial Gallery · 8 Collections"
         eyebrowVariant="gold"
         title={
           <>
@@ -56,11 +56,11 @@ export default async function CollectionsPage() {
           <PreviewNoticeBanner
             message={
               source === "database"
-                ? "Collections are loaded from PostgreSQL. Concept records marked with isFixture remain editorial previews until verified."
-                : "These eight collections are editorial concepts prepared for a future collections backend. Entry counts and author attributions are intentionally omitted until grounded in real data."
+                ? "Collections are loaded from PostgreSQL using verified catalog memberships."
+                : "These eight curated collections group real, verified destinations from the canonical OtakuAtlas directory. Entry counts are computed directly from published category memberships (no fabricated author attributions or rankings)."
             }
           />
-          <h2 className="sr-only">Collection Concepts</h2>
+          <h2 className="sr-only">Curated Collections</h2>
           <CollectionsGallery collections={collections} />
         </PageContainer>
       </SectionContainer>

@@ -1,0 +1,202 @@
+[
+  {
+    "name": "Funimation",
+    "url": "https://www.funimation.com/",
+    "domain": "funimation.com",
+    "attemptedCategories": ["anime-streaming-platforms"],
+    "reason": "Service permanently shut down on April 2, 2024 following consolidation into Crunchyroll by Sony.",
+    "rejectionCode": "DEAD_OR_PARKED",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://en.wikipedia.org/wiki/Funimation"
+  },
+  {
+    "name": "VRV",
+    "url": "https://vrv.co/",
+    "domain": "vrv.co",
+    "attemptedCategories": ["anime-streaming-platforms"],
+    "reason": "Multi-channel streaming bundle permanently shut down on May 3, 2023 and folded into Crunchyroll.",
+    "rejectionCode": "DEAD_OR_PARKED",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://en.wikipedia.org/wiki/VRV_(streaming_service)"
+  },
+  {
+    "name": "Wakanim",
+    "url": "https://www.wakanim.tv/",
+    "domain": "wakanim.tv",
+    "attemptedCategories": ["anime-streaming-platforms"],
+    "reason": "European anime streaming service phased out in 2023–2024 and merged into Crunchyroll.",
+    "rejectionCode": "DEAD_OR_PARKED",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://en.wikipedia.org/wiki/Wakanim"
+  },
+  {
+    "name": "Bilibili Comics (English Standalone)",
+    "url": "https://www.bilibilicomics.com/",
+    "domain": "bilibilicomics.com",
+    "attemptedCategories": ["manhua-platforms", "manga-platforms"],
+    "reason": "Standalone English international app sunsetted; domain failed automated resolution check (fetch failed).",
+    "rejectionCode": "DEAD_OR_PARKED",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://www.reddit.com/r/Manhua/"
+  },
+  {
+    "name": "WeComics",
+    "url": "https://www.wecomics.com/",
+    "domain": "wecomics.com",
+    "attemptedCategories": ["manhua-platforms"],
+    "reason": "Tencent's legacy standalone English WeComics domain failed to resolve during live verification (fetch failed).",
+    "rejectionCode": "DEAD_OR_PARKED",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://ac.qq.com/"
+  },
+  {
+    "name": "Tentai Books",
+    "url": "https://tentaibooks.com/",
+    "domain": "tentaibooks.com",
+    "attemptedCategories": ["light-novel-platforms"],
+    "reason": "Publisher announced permanent shutdown in July 2024; halted new sales and failed live connection check.",
+    "rejectionCode": "DEAD_OR_PARKED",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://www.animenewsnetwork.com/"
+  },
+  {
+    "name": "Dragalia Lost",
+    "url": "https://dragalialost.com/",
+    "domain": "dragalialost.com",
+    "attemptedCategories": ["gacha-games", "mobile-games", "anime-rpgs"],
+    "reason": "Game service officially discontinued; excluded as inactive.",
+    "rejectionCode": "DEAD_OR_PARKED",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://www.nintendo.com/"
+  },
+  {
+    "name": "MangaGamer",
+    "url": "https://www.mangagamer.com/",
+    "domain": "mangagamer.com",
+    "attemptedCategories": ["visual-novels"],
+    "reason": "Primarily known for adult 18+ visual novels/eroge storefront catalog; excluded from strictly SFW General edition.",
+    "rejectionCode": "NSFW_PRIMARY",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://en.wikipedia.org/wiki/MangaGamer"
+  },
+  {
+    "name": "JAST USA",
+    "url": "https://jastusa.com/",
+    "domain": "jastusa.com",
+    "attemptedCategories": ["visual-novels"],
+    "reason": "Adult-oriented visual novel storefront featuring explicit 18+ titles prominently; excluded from General SFW edition.",
+    "rejectionCode": "NSFW_PRIMARY",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://jastusa.com/"
+  },
+  {
+    "name": "CopyManga (Excluded Aggregator)",
+    "url": "https://www.copymanga.site/",
+    "domain": "copymanga.site",
+    "attemptedCategories": ["manhua-platforms", "manga-platforms"],
+    "reason": "Unauthorized third-party comic aggregator; excluded under OtakuAtlas anti-piracy policy.",
+    "rejectionCode": "PIRACY_OR_UNAUTHORIZED",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": null
+  },
+  {
+    "name": "Manhuagui (Excluded Aggregator)",
+    "url": "https://www.manhuagui.com/",
+    "domain": "manhuagui.com",
+    "attemptedCategories": ["manhua-platforms"],
+    "reason": "Unauthorized third-party scanlation/aggregator platform; excluded under OtakuAtlas anti-piracy policy.",
+    "rejectionCode": "PIRACY_OR_UNAUTHORIZED",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": null
+  },
+  {
+    "name": "Ize Press (Separate Record Prevented)",
+    "url": "https://izepress.com/",
+    "domain": "izepress.com",
+    "attemptedCategories": ["manhwa-platforms", "manga-platforms"],
+    "reason": "Redirects directly to yenpress.com/imprint/ize — imprint of Yen Press, consolidated under canonical Yen Press entry to prevent duplicate ownership records.",
+    "rejectionCode": "DUPLICATE_DOMAIN",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://yenpress.com/imprint/ize"
+  },
+  {
+    "name": "Poptropica (Separate Record Prevented)",
+    "url": "https://www.poptropica.com/",
+    "domain": "poptropica.com",
+    "attemptedCategories": ["browser-games"],
+    "reason": "Redirects to coolmathgames.com/0-poptropica; merged under Coolmath Games rather than double-counting host pages.",
+    "rejectionCode": "DUPLICATE_DOMAIN",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://www.coolmathgames.com/0-poptropica?variant=next"
+  },
+  {
+    "name": "Bufftoon (Redirected to Parent NC)",
+    "url": "https://bufftoon.plaync.com/",
+    "domain": "bufftoon.plaync.com",
+    "attemptedCategories": ["manhwa-platforms"],
+    "reason": "Legacy standalone domain redirects to corporate parent nc.com rather than an active dedicated webtoon reader.",
+    "rejectionCode": "DUPLICATE_DOMAIN",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://www.nc.com/"
+  },
+  {
+    "name": "BOOKWALKER Global Legacy Subdomain",
+    "url": "https://global.bookwalker.jp/",
+    "domain": "global.bookwalker.jp",
+    "attemptedCategories": ["manga-platforms", "light-novel-platforms", "digital-books"],
+    "reason": "Legacy subdomain redirects to canonical bookwalker.com; consolidated into a single canonical BookWalker Global entry.",
+    "rejectionCode": "DUPLICATE_DOMAIN",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://bookwalker.com/"
+  },
+  {
+    "name": "Dengeki Bunko Standalone Domain",
+    "url": "https://dengekibunko.jp/",
+    "domain": "dengekibunko.jp",
+    "attemptedCategories": ["light-novel-platforms"],
+    "reason": "Redirects to kadokawa.co.jp/label/dengekibunko/; noted under Kadokawa Group canonical entry rather than duplicating.",
+    "rejectionCode": "DUPLICATE_DOMAIN",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://www.kadokawa.co.jp/label/dengekibunko/"
+  },
+  {
+    "name": "IGN Anime Subpath",
+    "url": "https://www.ign.com/anime",
+    "domain": "ign.com",
+    "attemptedCategories": ["anime-discovery-tools"],
+    "reason": "Returned HTTP 404 during live verification; canonical IGN entry uses ign.com without duplicate subpaths.",
+    "rejectionCode": "DEAD_OR_PARKED",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://www.ign.com/"
+  },
+  {
+    "name": "Barnes & Noble Legacy NOOK URL",
+    "url": "https://www.barnesandnoble.com/b/nook-books/_/N-8qa",
+    "domain": "barnesandnoble.com",
+    "attemptedCategories": ["digital-books"],
+    "reason": "Legacy NOOK category path returned HTTP 404; replaced with verified canonical barnesandnoble.com root.",
+    "rejectionCode": "DUPLICATE_DOMAIN",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://www.barnesandnoble.com/"
+  },
+  {
+    "name": "Hulu (Geo-Redirected / Regional)",
+    "url": "https://www.hulu.com/",
+    "domain": "hulu.com",
+    "attemptedCategories": ["anime-streaming-platforms"],
+    "reason": "Cross-host geo-redirected to JioHotstar (hotstar.com/in) from verification region; deduplicated against JioHotstar pending region-specific verification.",
+    "rejectionCode": "DUPLICATE_DOMAIN",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://www.hotstar.com/"
+  },
+  {
+    "name": "Disney+ (Geo-Redirected / Regional)",
+    "url": "https://www.disneyplus.com/",
+    "domain": "disneyplus.com",
+    "attemptedCategories": ["anime-streaming-platforms"],
+    "reason": "Cross-host geo-redirected to JioHotstar (hotstar.com/in) from verification region; consolidated until global multi-region check confirms distinct landing.",
+    "rejectionCode": "DUPLICATE_DOMAIN",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://www.hotstar.com/"
+  }
+]

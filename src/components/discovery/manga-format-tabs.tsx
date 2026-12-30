@@ -1,39 +1,52 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { Tabs } from "@/components/ui/overlay";
-import { getListingsByRealm } from "@/lib/data/directory";
+import type { DirectoryListing } from "@/types/directory";
 import { DirectoryListingCard } from "./discovery-cards";
 
-const FORMAT_TABS = [
-  { id: "Manga", label: "Manga", note: "Japanese serialized chapters & official volume storefronts." },
-  { id: "Manhwa", label: "Manhwa", note: "Korean full-color vertical-scroll webtoon platforms." },
-  { id: "Manhua", label: "Manhua", note: "Licensed Chinese comic catalogs with official translations." },
-  { id: "Digital Comics", label: "Digital Comics", note: "Cross-publisher anthology & comic library stores." },
-  { id: "Graphic Novels", label: "Graphic Novels", note: "Long-form illustrated editions suited for e-readers and tablets." },
-] as const;
+export interface MangaFormatTabData {
+  id: string;
+  label: string;
+  note: string;
+  href: string;
+  totalCount: number;
+  items: readonly DirectoryListing[];
+}
 
-export function MangaFormatTabs() {
-  const mangaItems = getListingsByRealm("manga");
-
+export function MangaFormatTabs({
+  tabs,
+}: {
+  tabs: readonly MangaFormatTabData[];
+}) {
   return (
     <Tabs
-      items={FORMAT_TABS.map((fmt) => {
-        const matches = mangaItems.filter((item) => item.subcategory === fmt.id);
-        return {
-          id: fmt.id,
-          label: fmt.label,
-          content: (
-            <div className="space-y-4">
+      items={tabs.map((fmt) => ({
+        id: fmt.id,
+        label: `${fmt.label} (${fmt.totalCount})`,
+        content: (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm text-text-secondary">{fmt.note}</p>
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {matches.map((item) => (
-                  <DirectoryListingCard key={item.id} item={item} />
-                ))}
-              </div>
+              {fmt.totalCount > fmt.items.length && (
+                <Link
+                  href={fmt.href}
+                  className="inline-flex items-center gap-1 text-xs font-medium text-accent-cyan hover:underline"
+                >
+                  Browse all {fmt.totalCount}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              )}
             </div>
-          ),
-        };
-      })}
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {fmt.items.map((item) => (
+                <DirectoryListingCard key={item.id} item={item} />
+              ))}
+            </div>
+          </div>
+        ),
+      }))}
     />
   );
 }

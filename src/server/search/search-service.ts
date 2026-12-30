@@ -169,9 +169,22 @@ export interface TrendingPagePayload {
 
 export async function loadTrendingPageData(): Promise<TrendingPagePayload> {
   if (!isDatabaseConfigured()) {
+    const spotlightSlugs = [
+      "anilist",
+      "manga-plus",
+      "webtoon",
+      "j-novel-club",
+      "genshin-impact",
+      "backloggd",
+      "itch-io",
+      "pixiv",
+    ];
+    const picked = spotlightSlugs
+      .map((s) => DIRECTORY_LISTINGS.find((i) => i.slug === s))
+      .filter((x): x is NonNullable<typeof x> => x !== undefined);
     return {
       source: "preview",
-      placements: DIRECTORY_LISTINGS.slice(0, 6).map((i) => ({
+      placements: picked.map((i) => ({
         id: i.id,
         title: i.name,
         description: i.description,
@@ -280,10 +293,28 @@ export interface NewPagePayload {
 
 export async function loadNewPageData(): Promise<NewPagePayload> {
   if (!isDatabaseConfigured()) {
+    const addedSlugs = [
+      "omoi",
+      "balor-games",
+      "infinity-nikki",
+      "akiba-pass-tv",
+      "cara",
+      "hardcover",
+    ];
+    const updatedSlugs = [
+      "bookwalker-global",
+      "comic-meteor",
+      "artfol",
+      "magma",
+    ];
+    const pick = (slugs: string[]) =>
+      slugs
+        .map((s) => DIRECTORY_LISTINGS.find((i) => i.slug === s))
+        .filter((x): x is NonNullable<typeof x> => x !== undefined);
     return {
       source: "preview",
-      recentlyAdded: DIRECTORY_LISTINGS.slice(0, 6),
-      recentlyUpdated: DIRECTORY_LISTINGS.slice(6, 10),
+      recentlyAdded: pick(addedSlugs),
+      recentlyUpdated: pick(updatedSlugs),
       categories: ALL_CATEGORIES.slice(-4),
       collections: DIRECTORY_COLLECTIONS.slice(4, 7),
     };

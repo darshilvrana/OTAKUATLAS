@@ -16,7 +16,10 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx src/db/seed/index.ts",
-    "db:studio": "drizzle-kit studio"
+    "db:import-catalog": "tsx src/db/seed/import-catalog.ts",
+    "db:studio": "drizzle-kit studio",
+    "catalog:verify": "node scripts/catalog/verify-urls.mjs",
+    "catalog:validate": "tsx scripts/catalog/validate-catalog.ts"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.32",

@@ -8,7 +8,10 @@ import {
   PreviewNoticeBanner,
 } from "@/components/discovery/discovery-cards";
 import { UrlCatalogBrowser } from "@/components/discovery/url-catalog-browser";
-import { MangaFormatTabs } from "@/components/discovery/manga-format-tabs";
+import {
+  MangaFormatTabs,
+  type MangaFormatTabData,
+} from "@/components/discovery/manga-format-tabs";
 import { PageCta } from "@/components/discovery/page-cta";
 import { PageHero } from "@/components/discovery/page-hero";
 import { PageContainer, SectionContainer } from "@/components/layout/containers";
@@ -49,11 +52,73 @@ export default async function MangaPage({
   const searchResult = await executeCatalogSearch(parsed);
 
   const mangaItems = getListingsByRealm("manga");
-  const featured = mangaItems.slice(0, 2);
-  const communities = mangaItems.filter((i) => i.subcategory === "Communities & Tools");
+  const featured = ["manga-plus", "webtoon"]
+    .map((s) => mangaItems.find((i) => i.slug === s))
+    .filter((i): i is NonNullable<typeof i> => i !== undefined);
+  const communities = mangaItems
+    .filter((i) => i.categories?.includes("manga-communities"))
+    .slice(0, 3);
   const relatedCollections = DIRECTORY_COLLECTIONS.filter(
     (c) => c.realm === "manga" || c.focusTags.includes("Manga") || c.focusTags.includes("Manhwa"),
   );
+
+  const formatDefs = [
+    {
+      id: "Manga",
+      label: "Manga",
+      categorySlug: "manga-platforms",
+      note: "Official Japanese publisher readers, simulpub apps, and volume stores.",
+      href: "/manga?category=manga-platforms",
+    },
+    {
+      id: "Manhwa",
+      label: "Manhwa",
+      categorySlug: "manhwa-platforms",
+      note: "Licensed Korean full-color vertical-scroll webtoon platforms.",
+      href: "/manga?category=manhwa-platforms",
+    },
+    {
+      id: "Manhua",
+      label: "Manhua",
+      categorySlug: "manhua-platforms",
+      note: "Official Chinese comic portals and licensed global manhua readers.",
+      href: "/manga?category=manhua-platforms",
+    },
+    {
+      id: "Digital Comics",
+      label: "Digital Comics",
+      subcategory: "Digital Comics",
+      note: "Multi-publisher digital comic storefronts and anthology libraries.",
+      href: "/manga?q=digital+comics",
+    },
+    {
+      id: "Graphic Novels",
+      label: "Graphic Novels",
+      subcategory: "Graphic Novels",
+      note: "Long-form illustrated editions suited for e-readers, tablets, and print.",
+      href: "/manga?q=graphic+novels",
+    },
+  ] as const;
+
+  const formatTabs: MangaFormatTabData[] = formatDefs.map((fmt) => {
+    const matches = mangaItems.filter((item) => {
+      if ("categorySlug" in fmt) {
+        return (
+          item.categories?.includes(fmt.categorySlug) ||
+          item.subcategory === fmt.id
+        );
+      }
+      return item.subcategory === fmt.subcategory;
+    });
+    return {
+      id: fmt.id,
+      label: fmt.label,
+      note: fmt.note,
+      href: fmt.href,
+      totalCount: matches.length,
+      items: matches.slice(0, 6),
+    };
+  });
 
   return (
     <>
@@ -100,9 +165,9 @@ export default async function MangaPage({
           <SectionHeading
             eyebrow="Editorial Picks"
             title="Featured Reading Platforms"
-            description="Illustrative slots highlighting official serialized readers and mobile-first webtoon portals."
+            description="Official serialized manga readers and global vertical-scroll webtoon platforms."
           />
-          <PreviewNoticeBanner message="OtakuAtlas does not host copyrighted chapters, scanlations, or scraped content. Cards below are illustrative preview slots prepared for verified official destinations." />
+          <PreviewNoticeBanner message="OtakuAtlas never hosts copyrighted chapters, scanlations, or scraped content. All published entries link strictly to official publishers, licensed distributors, and legitimate communities." />
           <div className="grid gap-5 md:grid-cols-2">
             {featured.map((item) => (
               <FeaturedDirectoryCard key={item.id} item={item} />
@@ -119,7 +184,7 @@ export default async function MangaPage({
             title="Manga, Manhwa, Manhua & Digital Comics"
             description="Switch across formats to inspect how official catalogs and reader apps differ."
           />
-          <MangaFormatTabs />
+          <MangaFormatTabs tabs={formatTabs} />
         </PageContainer>
       </SectionContainer>
 
@@ -129,7 +194,7 @@ export default async function MangaPage({
           <SectionHeading
             eyebrow="Compare Options"
             title="Filter Reading Destinations"
-            description="Narrow illustrative slots by format, language, device availability, pricing model, and account requirement."
+            description="Filter official manga, manhwa, manhua, digital comics, and publisher portals by category, language, region, platform, and pricing."
           />
           <UrlCatalogBrowser
             basePath="/manga"
@@ -160,7 +225,7 @@ export default async function MangaPage({
                   Respecting Creators & Publishers
                 </h3>
                 <p className="text-sm leading-relaxed text-text-secondary">
-                  Future verified links lead exclusively to authorized digital
+                  Verified links lead exclusively to authorized digital
                   publishers, official apps, and legitimate bookstores.
                 </p>
               </div>
@@ -180,9 +245,9 @@ export default async function MangaPage({
       <SectionContainer className="border-t border-border-subtle">
         <PageContainer className="space-y-8">
           <SectionHeading
-            eyebrow="Curated Concepts"
+            eyebrow="Curated Guides"
             title="Related Collections"
-            description="Planned reading guides pairing vertical-scroll webtoons, manga, and digital shelves."
+            description="Curated reading guides pairing vertical-scroll webtoons, manga, and digital shelves."
           />
           <div className="grid gap-5 md:grid-cols-2">
             {relatedCollections.map((col) => (

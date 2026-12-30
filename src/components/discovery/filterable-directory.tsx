@@ -6,7 +6,7 @@ import { useId, useMemo, useState } from "react";
 import { EmptyState } from "@/components/ui/feedback";
 import { SearchInput, Select } from "@/components/ui/input";
 import { OutlineButton, SecondaryButton } from "@/components/ui/button";
-import { getUniqueOptions } from "@/lib/data/directory";
+import { getUniqueOptions } from "@/lib/data/directory-utils";
 import { MOTION_DURATION, MOTION_EASE, MOTION_SPRING } from "@/lib/motion/config";
 import { cn } from "@/lib/utils/cn";
 import type { DirectoryListing, DirectorySortKey } from "@/types/directory";
@@ -29,7 +29,7 @@ export interface FilterableDirectoryProps {
 
 export function FilterableDirectory({
   items,
-  searchPlaceholder = "Search preview entries...",
+  searchPlaceholder = "Search directory entries...",
   showSubcategoryFilter = true,
   showPlatformFilter = true,
   showLanguageFilter = false,
@@ -38,8 +38,8 @@ export function FilterableDirectory({
   showPlayModeFilter = false,
   showGenreFilter = false,
   pageSize = 6,
-  emptyTitle = "No matching preview entries",
-  emptyDescription = "Adjust or clear your filters to browse all illustrative destinations in this view.",
+  emptyTitle = "No matching destinations",
+  emptyDescription = "Adjust or clear your filters to browse all verified destinations in this view.",
 }: FilterableDirectoryProps) {
   const pillGroupId = useId();
   const [query, setQuery] = useState("");
@@ -333,7 +333,7 @@ export function FilterableDirectory({
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
             Showing <span className="font-medium text-text-primary">{displayed.length}</span>{" "}
             of <span className="font-medium text-text-primary">{filtered.length}</span>{" "}
-            illustrative {filtered.length === 1 ? "slot" : "slots"}
+            {filtered.length === 1 ? "destination" : "destinations"}
           </p>
 
           {activeFilters.length > 0 && (
