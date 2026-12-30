@@ -4,6 +4,10 @@ const files = [
   "data/catalog/manifests/wave1-verification.json",
   "data/catalog/manifests/wave2-verification.json",
   "data/catalog/manifests/wave3-verification.json",
+  "data/catalog/manifests/wave4-verification.json",
+  "data/catalog/manifests/wave5-verification.json",
+  "data/catalog/manifests/wave6-verification.json",
+  "data/catalog/manifests/wave7-verification.json",
 ];
 
 const seen = new Map();

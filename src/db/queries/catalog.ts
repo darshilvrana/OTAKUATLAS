@@ -295,26 +295,35 @@ export async function listPublishedCatalogItems(
           ? [desc(catalogItems.publishedAt), asc(catalogItems.title)]
           : [asc(catalogItems.createdAt), asc(catalogItems.title)];
 
-  const [countRows, rows] = await Promise.all([
+  const [countRows] = await Promise.all([
     db.select({ total: count() }).from(catalogItems).where(whereClause),
-    db
-      .select(CATALOG_SUMMARY_COLUMNS)
-      .from(catalogItems)
-      .where(whereClause)
-      .orderBy(...orderBy)
-      .limit(filters.pageSize)
-      .offset(offset),
   ]);
 
   const total = Number(countRows[0]?.total ?? 0);
+  const totalPages = Math.max(1, Math.ceil(total / filters.pageSize));
+  const safePage = Math.min(filters.page, totalPages);
+  const safeOffset = (safePage - 1) * filters.pageSize;
+  void offset;
+
+  const rows =
+    total === 0
+      ? []
+      : await db
+          .select(CATALOG_SUMMARY_COLUMNS)
+          .from(catalogItems)
+          .where(whereClause)
+          .orderBy(...orderBy)
+          .limit(filters.pageSize)
+          .offset(safeOffset);
+
   const items = await hydrateRelations(db, rows);
 
   return {
     items,
     total,
-    page: filters.page,
+    page: safePage,
     pageSize: filters.pageSize,
-    totalPages: Math.max(1, Math.ceil(total / filters.pageSize)),
+    totalPages,
   };
 }
 
@@ -339,4 +348,37 @@ export async function listCatalogItemsByContentType(
   pageSize = 24,
 ): Promise<PaginatedResult<CatalogItemSummary>> {
   return listPublishedCatalogItems(db, { contentType, page, pageSize });
+}
+
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Fetches published catalog items matching a bounded set of UUIDs or slugs
+ * (used by `/api/catalog/lookup` so bookmarks work across the full catalog
+ * without being capped to a 100-row slice).
+ */
+export async function listPublishedCatalogItemsByIdsOrSlugs(
+  db: OtakuAtlasDb,
+  identifiers: readonly string[],
+): Promise<CatalogItemSummary[]> {
+  const unique = Array.from(new Set(identifiers.map((s) => s.trim()).filter(Boolean))).slice(0, 100);
+  if (unique.length === 0) return [];
+
+  const uuids = unique.filter((v) => UUID_REGEX.test(v));
+  const slugs = unique.filter((v) => !UUID_REGEX.test(v));
+
+  const matchBranches: SQL[] = [];
+  if (uuids.length > 0) matchBranches.push(inArray(catalogItems.id, uuids));
+  if (slugs.length > 0) matchBranches.push(inArray(catalogItems.slug, slugs));
+  if (matchBranches.length === 0) return [];
+
+  const matchExpr = matchBranches.length === 1 ? matchBranches[0]! : or(...matchBranches)!;
+  const rows = await db
+    .select(CATALOG_SUMMARY_COLUMNS)
+    .from(catalogItems)
+    .where(and(eq(catalogItems.status, "PUBLISHED"), matchExpr))
+    .orderBy(asc(catalogItems.title), asc(catalogItems.id));
+
+  return hydrateRelations(db, rows);
 }

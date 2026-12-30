@@ -61,6 +61,7 @@ function main() {
   const entries: CatalogSourceEntry[] = [];
   const seenSlugs = new Set<string>();
   const seenIds = new Set<string>();
+  const seenNames = new Map<string, string>();
   const seenUrlKeys = new Set<string>();
   const seenDomains = new Map<string, string>();
   const seenShortDescs = new Map<string, string>();
@@ -83,6 +84,7 @@ function main() {
     "xbox.com",
     "apple.com",
     "nexon.com",
+    "kirapo.jp",
   ]);
 
   let duplicatePreventedCount = 0;
@@ -97,6 +99,13 @@ function main() {
 
     if (seenSlugs.has(entry.slug)) errors.push(`Duplicate slug: ${entry.slug}`);
     if (seenIds.has(entry.id)) errors.push(`Duplicate id: ${entry.id}`);
+    const normName = entry.name.toLowerCase().trim();
+    const priorName = seenNames.get(normName);
+    if (priorName) {
+      errors.push(`Duplicate display name "${entry.name}" between ${priorName} and ${entry.slug}.`);
+    } else {
+      seenNames.set(normName, entry.slug);
+    }
     seenSlugs.add(entry.slug);
     seenIds.add(entry.id);
 
@@ -227,6 +236,15 @@ function main() {
     ).length,
     manualVerificationPublished: entries.filter(
       (e) => e.publicationDecision === "PUBLISHED" && e.operationalStatus === "MANUAL_VERIFICATION_REQUIRED",
+    ).length,
+    uncheckedPublished: entries.filter(
+      (e) => e.publicationDecision === "PUBLISHED" && e.operationalStatus === "UNCHECKED",
+    ).length,
+    sfwVerifiedOnly: entries.filter(
+      (e) => e.publicationDecision === "PUBLISHED" && e.sfwStatus === "SFW_VERIFIED",
+    ).length,
+    sfwMixedDefaultFilter: entries.filter(
+      (e) => e.publicationDecision === "PUBLISHED" && e.sfwStatus === "MIXED_WITH_DEFAULT_SFW_FILTER",
     ).length,
     pendingReviewCount: pending.length,
     rejectedCount: rejected.length,

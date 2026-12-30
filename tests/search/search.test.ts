@@ -108,7 +108,7 @@ describe("Search across content types, typos, filters, sorting, and pagination",
     assert.ok(desc.items[0]!.name.localeCompare(desc.items[1]!.name) >= 0);
   });
 
-  it("paginates deterministically without overlapping IDs", () => {
+  it("paginates deterministically without overlapping IDs and scales past 100 rows", () => {
     const page1 = searchPreviewListings(
       DIRECTORY_LISTINGS,
       parseSearchParams({ sort: "alpha_asc", page: "1", pageSize: "5" }),
@@ -127,6 +127,28 @@ describe("Search across content types, typos, filters, sorting, and pagination",
       page2.items.some((i) => ids1.has(i.id)),
       false,
     );
+
+    // Phase 14: verify pagination beyond 100 matching records (pc-games > 240 rows)
+    const p1 = searchPreviewListings(
+      DIRECTORY_LISTINGS,
+      parseSearchParams({ category: "pc-games", sort: "alpha_asc", page: "1", pageSize: "24" }),
+    );
+    const p5 = searchPreviewListings(
+      DIRECTORY_LISTINGS,
+      parseSearchParams({ category: "pc-games", sort: "alpha_asc", page: "5", pageSize: "24" }),
+    );
+    const pLastClamp = searchPreviewListings(
+      DIRECTORY_LISTINGS,
+      parseSearchParams({ category: "pc-games", sort: "alpha_asc", page: "99", pageSize: "24" }),
+    );
+
+    assert.ok(p1.total > 200, `Expected pc-games > 200 rows, got ${p1.total}`);
+    assert.equal(p5.items.length, 24);
+    assert.equal(p5.page, 5);
+    assert.equal(pLastClamp.page, p1.totalPages);
+    assert.ok(pLastClamp.items.length > 0);
+    const seen = new Set(p1.items.map((i) => i.id));
+    assert.equal(p5.items.some((i) => seen.has(i.id)), false);
   });
 
   it("returns genuine empty results for non-matching queries or date filters on undated preview items", () => {
@@ -215,6 +237,29 @@ describe("Published-only SQL guard and migration index verification", () => {
     );
     assert.match(serviceSource, /source:\s*"error"/);
     assert.match(serviceSource, /items:\s*\[\]/);
+  });
+
+  it("removes silent 100-row truncation and clamps out-of-range page offsets consistently", () => {
+    const dataSource = fs.readFileSync(
+      path.join(process.cwd(), "src/server/catalog/data-source.ts"),
+      "utf8",
+    );
+    const catalogQuery = fs.readFileSync(
+      path.join(process.cwd(), "src/db/queries/catalog.ts"),
+      "utf8",
+    );
+    const searchQuery = fs.readFileSync(
+      path.join(process.cwd(), "src/db/queries/search.ts"),
+      "utf8",
+    );
+
+    assert.match(dataSource, /loadPaginatedDirectoryListings/);
+    assert.match(dataSource, /isTruncated/);
+    assert.doesNotMatch(dataSource, /pageSize:\s*100\s*,/);
+    assert.match(catalogQuery, /safeOffset/);
+    assert.match(catalogQuery, /listPublishedCatalogItemsByIdsOrSlugs/);
+    assert.match(searchQuery, /safeOffset/);
+    assert.match(searchQuery, /href:\s*`\/item\/\$\{row\.slug\}`/);
   });
 });
 

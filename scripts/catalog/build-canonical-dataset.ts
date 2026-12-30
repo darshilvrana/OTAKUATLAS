@@ -21,6 +21,10 @@ import {
 import { WATCH_READ_DEFS } from "./seed-defs/watch-read";
 import { PLAY_DEFS } from "./seed-defs/play";
 import { COMMUNITY_TOOL_DEFS } from "./seed-defs/community-tools";
+import { PHASE14_WATCH_READ_DEFS } from "./seed-defs/phase14-watch-read";
+import { PHASE14_PLAY_DEFS } from "./seed-defs/phase14-play";
+import { PHASE14_COMMUNITY_TOOL_DEFS } from "./seed-defs/phase14-community-tools";
+import { PHASE14_WAVE6_DEFS } from "./seed-defs/phase14-wave6";
 import type { SeedSiteDef } from "./seed-defs/types";
 
 interface VerificationRow {
@@ -79,6 +83,10 @@ function main() {
     ...WATCH_READ_DEFS,
     ...PLAY_DEFS,
     ...COMMUNITY_TOOL_DEFS,
+    ...PHASE14_WATCH_READ_DEFS,
+    ...PHASE14_PLAY_DEFS,
+    ...PHASE14_COMMUNITY_TOOL_DEFS,
+    ...PHASE14_WAVE6_DEFS,
   ];
 
   const seenUrls = new Set<string>();

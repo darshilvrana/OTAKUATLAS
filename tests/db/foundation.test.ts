@@ -227,27 +227,33 @@ describe("Seed Fixture Honesty & Idempotency", () => {
   });
 });
 
-describe("Phase 13 Real Canonical Catalog Integrity", () => {
+describe("Phase 13 & 14 Real Canonical Catalog Integrity", () => {
   it("loads only validated, deduplicated, SFW-cleared real entries ready for idempotent import", () => {
     const { taxonomy, entries, skippedUnpublished } =
       loadCanonicalRealEntriesForImport();
 
     assert.equal(taxonomy.length, 22);
-    assert.ok(entries.length >= 500, `Expected >= 500 published real entries, got ${entries.length}`);
+    assert.ok(entries.length >= 1200, `Expected >= 1200 published real entries, got ${entries.length}`);
     assert.equal(skippedUnpublished, 0);
 
     const taxonomySlugs = new Set(taxonomy.map((c) => c.slug));
     const slugs = new Set<string>();
     const ids = new Set<string>();
+    const names = new Set<string>();
 
     for (const entry of entries) {
       assert.equal(slugs.has(entry.slug), false, `Duplicate slug: ${entry.slug}`);
       assert.equal(ids.has(entry.id), false, `Duplicate id: ${entry.id}`);
+      const normName = entry.name.toLowerCase().trim();
+      assert.equal(names.has(normName), false, `Duplicate name: ${entry.name}`);
       slugs.add(entry.slug);
       ids.add(entry.id);
+      names.add(normName);
 
       assert.equal(entry.publicationDecision, "PUBLISHED");
       assert.notEqual(entry.rightsStatus, "THIRD_PARTY_RIGHTS_UNVERIFIED");
+      assert.notEqual(entry.operationalStatus, "UNCHECKED", `Unchecked published entry: ${entry.slug}`);
+      assert.notEqual(entry.operationalStatus, "DEAD_OR_PARKED", `Dead published entry: ${entry.slug}`);
       assert.ok(
         entry.sfwStatus === "SFW_VERIFIED" ||
           entry.sfwStatus === "MIXED_WITH_DEFAULT_SFW_FILTER",
@@ -267,11 +273,41 @@ describe("Phase 13 Real Canonical Catalog Integrity", () => {
 
     // Ensure pending-review & user-requested unverified MTL sites are NOT published
     const publishedDomains = new Set(entries.map((e) => e.normalizedDomain));
-    for (const held of ["wtr-lab.com", "wuxiabox.com", "fanmtl.com"]) {
+    for (const held of [
+      "wtr-lab.com",
+      "wuxiabox.com",
+      "fanmtl.com",
+      "delitoon.com",
+      "novelpia.com",
+      "shiravune.com",
+      "nekonyansoft.com",
+      "nitroplus.co.jp",
+      "itaku.ee",
+      "meetnewbooks.com",
+    ]) {
       assert.equal(
         publishedDomains.has(held),
         false,
         `Held review-queue domain must not be published: ${held}`,
+      );
+    }
+
+    // Ensure Phase 14 rejected defunct/hijacked/booru/eroge domains are NOT published
+    for (const blocked of [
+      "yonderstory.com",
+      "peanutoon.com",
+      "nanowrimo.org",
+      "alchemystars.com",
+      "shepherd.com",
+      "boiteajeux.net",
+      "dajiaochong.com",
+      "animebox.es",
+      "yuzu-soft.com",
+    ]) {
+      assert.equal(
+        publishedDomains.has(blocked),
+        false,
+        `Rejected domain must not be published: ${blocked}`,
       );
     }
 
@@ -289,6 +325,16 @@ describe("Phase 13 Real Canonical Catalog Integrity", () => {
         `Pending item leaked into published entries: ${item.normalizedDomain}`,
       );
     }
+
+    // Verify at least 14 of 22 categories genuinely reach >= 100 entries
+    const countsByCategory = new Map<string, number>();
+    for (const entry of entries) {
+      for (const cs of new Set(entry.categorySlugs)) {
+        countsByCategory.set(cs, (countsByCategory.get(cs) ?? 0) + 1);
+      }
+    }
+    const at100 = [...countsByCategory.values()].filter((n) => n >= 100).length;
+    assert.ok(at100 >= 14, `Expected >= 14 categories at >= 100 entries, got ${at100}`);
   });
 });
 

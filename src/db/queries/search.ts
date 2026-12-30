@@ -549,26 +549,34 @@ export async function searchPublishedCatalog(
     orderBy = [asc(catalogItems.title), asc(catalogItems.id)];
   }
 
-  const [countRows, rows, facets] = await Promise.all([
+  const [countRows, facets] = await Promise.all([
     db.select({ total: count() }).from(catalogItems).where(whereClause),
-    db
-      .select(SUMMARY_COLUMNS)
-      .from(catalogItems)
-      .where(whereClause)
-      .orderBy(...orderBy)
-      .limit(params.pageSize)
-      .offset(offset),
     computePublishedFacets(db, params.type),
   ]);
 
   const total = Number(countRows[0]?.total ?? 0);
-  const items = await hydrateItems(db, rows);
   const totalPages = Math.max(1, Math.ceil(total / params.pageSize));
+  const safePage = Math.min(params.page, totalPages);
+  const safeOffset = (safePage - 1) * params.pageSize;
+  void offset;
+
+  const rows =
+    total === 0
+      ? []
+      : await db
+          .select(SUMMARY_COLUMNS)
+          .from(catalogItems)
+          .where(whereClause)
+          .orderBy(...orderBy)
+          .limit(params.pageSize)
+          .offset(safeOffset);
+
+  const items = await hydrateItems(db, rows);
 
   return {
     items,
     total,
-    page: Math.min(params.page, totalPages),
+    page: safePage,
     pageSize: params.pageSize,
     totalPages,
     facets,
@@ -654,7 +662,7 @@ export async function suggestPublishedCatalog(
         title: row.title,
         subtitle: row.subcategory,
         realm,
-        href: `/${realm}?q=${encodeURIComponent(row.title)}`,
+        href: `/item/${row.slug}`,
       };
     }),
     categories: catRows.map((cat) => ({

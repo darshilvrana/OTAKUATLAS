@@ -198,5 +198,95 @@
     "rejectionCode": "DUPLICATE_DOMAIN",
     "checkedAt": "2026-12-30",
     "evidenceUrl": "https://www.hotstar.com/"
+  },
+  {
+    "name": "Yonder",
+    "url": "https://yonderstory.com/",
+    "domain": "yonderstory.com",
+    "attemptedCategories": ["web-novel-platforms", "light-novel-platforms"],
+    "reason": "Naver/WEBTOON Entertainment's serialized fiction app permanently shut down on July 31, 2025 to refocus investment on Wattpad.",
+    "rejectionCode": "DEAD_OR_PARKED",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://www.animenewsnetwork.com/"
+  },
+  {
+    "name": "Peanutoon",
+    "url": "https://www.peanutoon.com/",
+    "domain": "peanutoon.com",
+    "attemptedCategories": ["manhwa-platforms"],
+    "reason": "Korean digital comic platform permanently shut down on February 28, 2025 amid artist compensation disputes.",
+    "rejectionCode": "DEAD_OR_PARKED",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://www.animenewsnetwork.com/"
+  },
+  {
+    "name": "NaNoWriMo",
+    "url": "https://nanowrimo.org/",
+    "domain": "nanowrimo.org",
+    "attemptedCategories": ["web-novel-platforms"],
+    "reason": "Nonprofit organization permanently dissolved in March/April 2025 following governance and funding collapse; forums and infrastructure retired.",
+    "rejectionCode": "DEAD_OR_PARKED",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://en.wikipedia.org/wiki/National_Novel_Writing_Month"
+  },
+  {
+    "name": "Alchemy Stars",
+    "url": "https://www.alchemystars.com/",
+    "domain": "alchemystars.com",
+    "attemptedCategories": ["gacha-games", "mobile-games", "anime-rpgs"],
+    "reason": "Live service reached End of Service on January 24, 2025; only a stripped offline gallery client remains and the official site timed out.",
+    "rejectionCode": "DEAD_OR_PARKED",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://en.wikipedia.org/wiki/Alchemy_Stars"
+  },
+  {
+    "name": "Shepherd.com",
+    "url": "https://shepherd.com/",
+    "domain": "shepherd.com",
+    "attemptedCategories": ["discovery-tools"],
+    "reason": "Live verification redirected to brannans.com/domain/shepherd-com/ ('Premium Domain for Sale'); excluded as parked/for-sale domain.",
+    "rejectionCode": "DEAD_OR_PARKED",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://www.brannans.com/domain/shepherd-com/"
+  },
+  {
+    "name": "Boiteajeux.net",
+    "url": "https://www.boiteajeux.net/",
+    "domain": "boiteajeux.net",
+    "attemptedCategories": ["browser-games"],
+    "reason": "Live verification title revealed domain takeover/redirect to unrelated French online casino spam ('Meilleur casino en ligne'); excluded for safety.",
+    "rejectionCode": "SECURITY_OR_SCAM_RISK",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": null
+  },
+  {
+    "name": "Dajiaochong (Domain Repurposed)",
+    "url": "https://www.dajiaochong.com/",
+    "domain": "dajiaochong.com",
+    "attemptedCategories": ["manhua-platforms"],
+    "reason": "Live verification title returned an unrelated sports livestreaming site (NBA/football) rather than the historical manhua platform.",
+    "rejectionCode": "OFF_SCOPE",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": null
+  },
+  {
+    "name": "AnimeBox.es (Booru Client)",
+    "url": "https://www.animebox.es/",
+    "domain": "animebox.es",
+    "attemptedCategories": ["anime-streaming-platforms"],
+    "reason": "Live verification title identified a third-party booru client ('A client for Gelbooru, Danbooru and Shimmie 2') rather than Selecta Visión's streaming service.",
+    "rejectionCode": "OFF_SCOPE",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": null
+  },
+  {
+    "name": "Yuzusoft",
+    "url": "https://www.yuzu-soft.com/",
+    "domain": "yuzu-soft.com",
+    "attemptedCategories": ["visual-novels"],
+    "reason": "Primarily develops adult 18+ visual novels/eroge in Japan; excluded from the strictly SFW General edition.",
+    "rejectionCode": "NSFW_PRIMARY",
+    "checkedAt": "2026-12-30",
+    "evidenceUrl": "https://www.yuzu-soft.com/"
   }
 ]

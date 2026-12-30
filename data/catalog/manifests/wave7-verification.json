@@ -1,0 +1,88 @@
+{
+  "generatedAt": "2026-12-30T16:19:46.588Z",
+  "total": 6,
+  "summary": {
+    "LIVE_VERIFIED": 4,
+    "MANUAL_VERIFICATION_REQUIRED": 2
+  },
+  "results": [
+    {
+      "name": "Last Cloudia",
+      "url": "https://www.lastcloudia.com/",
+      "finalUrl": "https://lastcloudia.com/",
+      "httpStatus": 200,
+      "server": "nginx",
+      "title": "Last Cloudia",
+      "description": "「ラストクラウディア(ラスクラ)」は、個性豊かなキャラクターたちが映画的な演出とともに物語をつむぐRPGです。緊張感のあるリアルタイムバトルでは、作り込まれたドットキャラが3D空間を駆け回り、ド派手な戦闘を繰り広げます。",
+      "operationalStatus": "LIVE_VERIFIED",
+      "isChallenge": false,
+      "note": "",
+      "checkedAt": "2026-12-30T16:19:42.338Z"
+    },
+    {
+      "name": "Grand Summoners",
+      "url": "https://global.grandsummoners.com/",
+      "finalUrl": "https://global.grandsummoners.com/",
+      "httpStatus": 200,
+      "server": "AmazonS3",
+      "title": "Grand Summoners Official English Website",
+      "description": "An epic RPG adventure with intuitive, exciting battles and high quality pixel art! Download and play Grand Summoners for free on Android or iOS!",
+      "operationalStatus": "LIVE_VERIFIED",
+      "isChallenge": false,
+      "note": "",
+      "checkedAt": "2026-12-30T16:19:42.537Z"
+    },
+    {
+      "name": "Sword Art Online Integral Factor",
+      "url": "https://sao-if.bn-ent.net/",
+      "finalUrl": "https://sao-if.bn-ent.net/",
+      "httpStatus": 200,
+      "server": "Apache",
+      "title": "ソードアート・オンライン インテグラル・ファクター （SAOIF） 公式サイト | バンダイナムコエンターテインメント",
+      "description": "『ソードアート・オンライン インテグラル・ファクター』SAOアプリゲーム最新作となるオンラインRPGが登場！ これは、君が刻む《アインクラッド》攻略の物語 この世界を攻略するのは、君自身――",
+      "operationalStatus": "LIVE_VERIFIED",
+      "isChallenge": false,
+      "note": "",
+      "checkedAt": "2026-12-30T16:19:42.541Z"
+    },
+    {
+      "name": "Mario Kart Tour",
+      "url": "https://mariokarttour.com/",
+      "finalUrl": "https://mariokarttour.com/",
+      "httpStatus": 200,
+      "server": "",
+      "title": "",
+      "description": "",
+      "operationalStatus": "LIVE_VERIFIED",
+      "isChallenge": false,
+      "note": "",
+      "checkedAt": "2026-12-30T16:19:42.544Z"
+    },
+    {
+      "name": "Summoners War Chronicles",
+      "url": "https://chronicles.summonerswar.com/",
+      "finalUrl": null,
+      "httpStatus": null,
+      "server": "",
+      "title": "",
+      "description": "",
+      "operationalStatus": "MANUAL_VERIFICATION_REQUIRED",
+      "isChallenge": false,
+      "note": "fetch failed",
+      "checkedAt": "2026-12-30T16:19:42.547Z"
+    },
+    {
+      "name": "Raid: Shadow Legends (Plarium)",
+      "url": "https://plarium.com/",
+      "finalUrl": "https://plarium.com/",
+      "httpStatus": 403,
+      "server": "cloudflare",
+      "title": "Just a moment...",
+      "description": "",
+      "operationalStatus": "MANUAL_VERIFICATION_REQUIRED",
+      "isChallenge": true,
+      "note": "Anti-bot / Cloudflare challenge page detected (not bypassed).",
+      "checkedAt": "2026-12-30T16:19:42.550Z"
+    }
+  ]
+}
