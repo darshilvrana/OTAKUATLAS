@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260" fill="none">
+  <defs>
+    <linearGradient id="bmG" x1="160" y1="54" x2="260" y2="206" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#635BFF"/>
+      <stop offset="55%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <radialGradient id="bmGlow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#635BFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0B1020" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="420" height="260" rx="20" fill="#10182B" fill-opacity="0.4"/>
+  <circle cx="210" cy="130" r="106" fill="url(#bmGlow)"/>
+  <ellipse cx="210" cy="136" rx="136" ry="38" transform="rotate(-10 210 136)" stroke="#22D3EE" stroke-opacity="0.32" stroke-width="1.3"/>
+  <ellipse cx="210" cy="136" rx="112" ry="30" transform="rotate(14 210 136)" stroke="#A855F7" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="5 8"/>
+  <!-- Floating bookmark emblem -->
+  <path d="M168 72C168 64.268 174.268 58 182 58H238C245.732 58 252 64.268 252 72V198L210 168L168 198V72Z" fill="#151E35" stroke="url(#bmG)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M210 92L216 108L232 114L216 120L210 136L204 120L188 114L204 108Z" fill="url(#bmG)"/>
+  <!-- Star accents -->
+  <circle cx="112" cy="88" r="3" fill="#22D3EE" opacity="0.8"/>
+  <circle cx="316" cy="96" r="2.5" fill="#F5C451" opacity="0.8"/>
+  <circle cx="300" cy="178" r="3" fill="#A855F7" opacity="0.75"/>
+  <circle cx="126" cy="174" r="2" fill="#34D399" opacity="0.75"/>
+</svg>

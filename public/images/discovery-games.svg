@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" fill="none">
+  <defs>
+    <linearGradient id="gameSky" x1="0" y1="0" x2="960" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="48%" stop-color="#15204A"/>
+      <stop offset="100%" stop-color="#2D1B5E"/>
+    </linearGradient>
+    <radialGradient id="indigoPulse" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#635BFF" stop-opacity="0.46"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1020" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crystalLeft" x1="410" y1="110" x2="480" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="52%" stop-color="#635BFF"/>
+      <stop offset="100%" stop-color="#151E35"/>
+    </linearGradient>
+    <linearGradient id="crystalRight" x1="480" y1="110" x2="555" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="55%" stop-color="#42246A"/>
+      <stop offset="100%" stop-color="#0B1020"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="250" y1="260" x2="710" y2="370" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#635BFF"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <filter id="glowG" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="600" fill="url(#gameSky)"/>
+  <rect width="960" height="600" fill="url(#indigoPulse)"/>
+
+  <!-- Futuristic horizon perspective grid -->
+  <g stroke="#22D3EE" stroke-opacity="0.14" stroke-width="1">
+    <line x1="0" y1="455" x2="960" y2="455"/>
+    <line x1="0" y1="485" x2="960" y2="485"/>
+    <line x1="0" y1="528" x2="960" y2="528"/>
+    <line x1="0" y1="580" x2="960" y2="580"/>
+    <line x1="480" y1="435" x2="-120" y2="600"/>
+    <line x1="480" y1="435" x2="120" y2="600"/>
+    <line x1="480" y1="435" x2="320" y2="600"/>
+    <line x1="480" y1="435" x2="480" y2="600"/>
+    <line x1="480" y1="435" x2="640" y2="600"/>
+    <line x1="480" y1="435" x2="840" y2="600"/>
+    <line x1="480" y1="435" x2="1080" y2="600"/>
+  </g>
+
+  <!-- Orbiting rings behind monolith -->
+  <ellipse cx="480" cy="306" rx="235" ry="62" transform="rotate(-12 480 306)" stroke="url(#ring)" stroke-width="2" stroke-opacity="0.72"/>
+  <ellipse cx="480" cy="306" rx="285" ry="76" transform="rotate(9 480 306)" stroke="#A855F7" stroke-width="1.2" stroke-opacity="0.38" stroke-dasharray="10 14"/>
+
+  <!-- Floating monolith island base -->
+  <path d="M318 390L480 425L642 390L555 478L480 515L405 478Z" fill="#10182B" stroke="#283550"/>
+  <path d="M318 390L480 364L642 390L480 425Z" fill="#1C2945" stroke="#22D3EE" stroke-opacity="0.5"/>
+
+  <!-- Glowing central crystal monolith -->
+  <polygon points="480,104 412,268 480,418 548,268" fill="#635BFF" fill-opacity="0.22" filter="url(#glowG)"/>
+  <polygon points="480,116 422,268 480,408" fill="url(#crystalLeft)"/>
+  <polygon points="480,116 538,268 480,408" fill="url(#crystalRight)"/>
+  <path d="M480 116V408M422 268H538" stroke="#F8FAFC" stroke-opacity="0.4" stroke-width="1.2"/>
+
+  <!-- Circuitry runes on monolith -->
+  <path d="M460 220V256L448 268L462 284V330" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <path d="M500 232V264L512 276L498 294V322" stroke="#F5C451" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+
+  <!-- Satellite crystal shards -->
+  <polygon points="274,238 258,274 274,302 290,274" fill="#22D3EE" fill-opacity="0.75"/>
+  <polygon points="690,214 672,256 690,288 708,256" fill="#A855F7" fill-opacity="0.8"/>
+  <polygon points="352,158 344,180 352,196 360,180" fill="#635BFF"/>
+  <polygon points="618,342 608,364 618,382 628,364" fill="#34D399" fill-opacity="0.78"/>
+</svg>

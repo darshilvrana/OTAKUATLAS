@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="960" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1020"/>
+      <stop offset="52%" stop-color="#1A1D47"/>
+      <stop offset="100%" stop-color="#351E5C"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="72%" cy="30%" r="48%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#635BFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1020" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="aurora" x1="80" y1="210" x2="920" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#635BFF" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#635BFF" stop-opacity="0.55"/>
+      <stop offset="62%" stop-color="#A855F7" stop-opacity="0.6"/>
+      <stop offset="88%" stop-color="#22D3EE" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="auroraSoft" x1="120" y1="290" x2="880" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#22D3EE" stop-opacity="0.34"/>
+      <stop offset="80%" stop-color="#A855F7" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="citadel" x1="480" y1="210" x2="480" y2="495" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2A3A68"/>
+      <stop offset="55%" stop-color="#151E35"/>
+      <stop offset="100%" stop-color="#0B1020"/>
+    </linearGradient>
+    <linearGradient id="moon" x1="690" y1="110" x2="770" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.75"/>
+    </linearGradient>
+    <filter id="blurLg" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <filter id="blurSm" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="600" fill="url(#sky)"/>
+  <rect width="960" height="600" fill="url(#glowCyan)"/>
+
+  <!-- Stars -->
+  <g fill="#F8FAFC">
+    <circle cx="110" cy="84" r="1.6" opacity="0.85"/>
+    <circle cx="185" cy="142" r="1.1" opacity="0.6"/>
+    <circle cx="268" cy="68" r="1.8" opacity="0.9"/>
+    <circle cx="348" cy="118" r="1" opacity="0.5"/>
+    <circle cx="430" cy="52" r="1.4" opacity="0.8"/>
+    <circle cx="520" cy="96" r="1.2" opacity="0.7"/>
+    <circle cx="615" cy="70" r="1.7" opacity="0.9"/>
+    <circle cx="845" cy="88" r="1.5" opacity="0.8"/>
+    <circle cx="888" cy="166" r="1.2" opacity="0.6"/>
+    <circle cx="145" cy="235" r="1.1" opacity="0.5"/>
+  </g>
+  <g fill="#F5C451">
+    <circle cx="222" cy="98" r="2" opacity="0.75"/>
+    <circle cx="566" cy="134" r="1.7" opacity="0.7"/>
+    <circle cx="808" cy="224" r="1.8" opacity="0.65"/>
+  </g>
+
+  <!-- Sweeping aurora ribbons -->
+  <path d="M40 245C190 120 355 290 540 165C680 70 810 170 945 95" stroke="url(#aurora)" stroke-width="58" stroke-linecap="round" filter="url(#blurLg)" opacity="0.85"/>
+  <path d="M60 280C230 185 385 310 570 195C715 105 830 205 935 135" stroke="url(#auroraSoft)" stroke-width="26" stroke-linecap="round" filter="url(#blurSm)"/>
+
+  <!-- Luminous crescent & orbital halo -->
+  <circle cx="728" cy="158" r="56" fill="url(#moon)" opacity="0.92"/>
+  <circle cx="748" cy="144" r="49" fill="#171B42"/>
+  <ellipse cx="728" cy="158" rx="98" ry="24" transform="rotate(-14 728 158)" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Shooting star -->
+  <path d="M120 126L255 182" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="255" cy="182" r="3" fill="#F8FAFC"/>
+
+  <!-- Floating sky citadel arches -->
+  <g transform="translate(0, 12)">
+    <ellipse cx="480" cy="408" rx="220" ry="38" fill="#0B1020" opacity="0.7"/>
+    <path d="M275 408L340 448L430 478L520 486L610 456L685 408Z" fill="url(#citadel)"/>
+    <path d="M350 408L350 328L374 306L398 328L398 408Z" fill="#1B2848"/>
+    <path d="M430 408L430 258L480 202L530 258L530 408Z" fill="url(#citadel)"/>
+    <path d="M562 408L562 318L590 292L618 318L618 408Z" fill="#1B2848"/>
+    <path d="M480 185L480 208" stroke="#22D3EE" stroke-width="2"/>
+    <circle cx="480" cy="180" r="5" fill="#22D3EE"/>
+    <path d="M446 408C446 376 514 376 514 408" stroke="#22D3EE" stroke-width="2" stroke-opacity="0.75"/>
+    <path d="M454 408C454 385 506 385 506 408" fill="#635BFF" fill-opacity="0.35"/>
+    <!-- Floating lantern lights -->
+    <circle cx="374" cy="340" r="3" fill="#F5C451"/>
+    <circle cx="480" cy="285" r="4" fill="#F5C451"/>
+    <circle cx="480" cy="322" r="3" fill="#22D3EE"/>
+    <circle cx="590" cy="336" r="3" fill="#F5C451"/>
+    <rect x="444" y="346" width="8" height="14" rx="2" fill="#22D3EE" fill-opacity="0.7"/>
+    <rect x="508" y="346" width="8" height="14" rx="2" fill="#A855F7" fill-opacity="0.7"/>
+  </g>
+
+  <!-- Sweeping cloud banks -->
+  <path d="M-20 486C110 430 220 472 340 452C470 430 570 492 710 458C820 432 900 462 990 444V620H-20V486Z" fill="#10182B" opacity="0.92"/>
+  <path d="M-20 525C150 475 290 545 480 505C670 465 815 538 990 498V620H-20V525Z" fill="#0B1020"/>
+  <path d="M80 468C210 445 315 478 440 464" stroke="#635BFF" stroke-opacity="0.35" stroke-width="2" fill="none"/>
+  <path d="M560 478C680 448 790 472 900 456" stroke="#22D3EE" stroke-opacity="0.3" stroke-width="2" fill="none"/>
+</svg>

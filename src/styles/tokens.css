@@ -1,0 +1,177 @@
+/*
+ * OtakuAtlas Official Design Tokens — Phase 1
+ * Dark theme is the default primary brand experience.
+ * Light theme is fully supported via [data-theme="light"] / .light.
+ */
+
+:root,
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* --- Official Dark Backgrounds & Surfaces --- */
+  --oa-bg-main: #0b1020;
+  --oa-bg-secondary: #10182b;
+  --oa-surface-card: #151e35;
+  --oa-surface-elevated: #1c2945;
+  --oa-surface-glass: rgba(16, 24, 43, 0.78);
+  --oa-surface-overlay: rgba(11, 16, 32, 0.72);
+
+  /* --- Official Dark Brand & Accents --- */
+  --oa-brand-primary: #635bff;
+  --oa-brand-primary-hover: #7c75ff;
+  --oa-brand-primary-soft: rgba(99, 91, 255, 0.16);
+  --oa-brand-secondary: #a855f7;
+  --oa-brand-secondary-soft: rgba(168, 85, 247, 0.16);
+  --oa-accent-cyan: #22d3ee;
+  --oa-accent-cyan-soft: rgba(34, 211, 238, 0.14);
+  --oa-accent-mint: #34d399;
+  --oa-accent-mint-soft: rgba(52, 211, 153, 0.14);
+  --oa-accent-gold: #f5c451;
+  --oa-accent-gold-soft: rgba(245, 196, 81, 0.14);
+
+  /* --- Official Dark Text --- */
+  --oa-text-primary: #f8fafc;
+  --oa-text-secondary: #b8c0d9;
+  --oa-text-muted: #7e8aa6;
+  --oa-text-on-brand: #f8fafc;
+
+  /* --- Official Dark Borders & Focus --- */
+  --oa-border: #283550;
+  --oa-border-subtle: rgba(40, 53, 80, 0.65);
+  --oa-border-strong: #3b4d70;
+  --oa-focus-ring: #22d3ee;
+
+  /* --- Official Dark Status --- */
+  --oa-status-error: #fb7185;
+  --oa-status-error-soft: rgba(251, 113, 133, 0.15);
+  --oa-status-success: #34d399;
+  --oa-status-success-soft: rgba(52, 211, 153, 0.14);
+  --oa-status-warning: #fbbf24;
+  --oa-status-warning-soft: rgba(251, 191, 36, 0.15);
+
+  /* --- Official Brand Gradients --- */
+  --oa-gradient-brand: linear-gradient(110deg, #635bff, #a855f7, #22d3ee);
+  --oa-gradient-cosmic: linear-gradient(110deg, #0b1020, #20214d, #42246a);
+  --oa-gradient-card: linear-gradient(110deg, #151e35, #24345a);
+
+  /* --- Elevation Shadows --- */
+  --oa-shadow-subtle: 0 2px 10px rgba(3, 7, 18, 0.28);
+  --oa-shadow-card: 0 10px 30px -12px rgba(3, 7, 18, 0.55);
+  --oa-shadow-floating: 0 18px 44px -14px rgba(3, 7, 18, 0.72);
+  --oa-shadow-modal: 0 28px 70px -18px rgba(2, 6, 16, 0.85);
+
+  /* --- Controlled Glows --- */
+  --oa-glow-indigo: 0 0 0 1px rgba(99, 91, 255, 0.35), 0 8px 28px -8px rgba(99, 91, 255, 0.42);
+  --oa-glow-violet: 0 0 0 1px rgba(168, 85, 247, 0.32), 0 8px 28px -8px rgba(168, 85, 247, 0.34);
+  --oa-glow-cyan: 0 0 0 1px rgba(34, 211, 238, 0.32), 0 8px 28px -8px rgba(34, 211, 238, 0.3);
+}
+
+.light,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* --- Official Light Backgrounds & Surfaces --- */
+  --oa-bg-main: #f7f8fc;
+  --oa-bg-secondary: #eef0f8;
+  --oa-surface-card: #ffffff;
+  --oa-surface-elevated: #f0f2fa;
+  --oa-surface-glass: rgba(255, 255, 255, 0.84);
+  --oa-surface-overlay: rgba(17, 24, 39, 0.42);
+
+  /* --- Official Light Brand & Accents --- */
+  --oa-brand-primary: #5148e5;
+  --oa-brand-primary-hover: #4338ca;
+  --oa-brand-primary-soft: rgba(81, 72, 229, 0.1);
+  --oa-brand-secondary: #9333ea;
+  --oa-brand-secondary-soft: rgba(147, 51, 234, 0.1);
+  --oa-accent-cyan: #0891b2;
+  --oa-accent-cyan-soft: rgba(8, 145, 178, 0.1);
+  --oa-accent-mint: #059669;
+  --oa-accent-mint-soft: rgba(5, 150, 105, 0.11);
+  --oa-accent-gold: #b45309;
+  --oa-accent-gold-soft: rgba(180, 83, 9, 0.11);
+
+  /* --- Official Light Text --- */
+  --oa-text-primary: #111827;
+  --oa-text-secondary: #475569;
+  --oa-text-muted: #5b667a;
+  --oa-text-on-brand: #ffffff;
+
+  /* --- Official Light Borders & Focus --- */
+  --oa-border: #e2e8f0;
+  --oa-border-subtle: rgba(226, 232, 240, 0.85);
+  --oa-border-strong: #cbd5e1;
+  --oa-focus-ring: #5148e5;
+
+  /* --- Calibrated Light Status (WCAG AA on white/light surfaces) --- */
+  --oa-status-error: #e11d48;
+  --oa-status-error-soft: rgba(225, 29, 72, 0.1);
+  --oa-status-success: #059669;
+  --oa-status-success-soft: rgba(5, 150, 105, 0.1);
+  --oa-status-warning: #b45309;
+  --oa-status-warning-soft: rgba(180, 83, 9, 0.1);
+
+  /* --- Light-Adapted Gradients --- */
+  --oa-gradient-brand: linear-gradient(110deg, #5148e5, #9333ea, #0891b2);
+  --oa-gradient-cosmic: linear-gradient(110deg, #eef0f8, #e6e4fa, #f1e6fb);
+  --oa-gradient-card: linear-gradient(110deg, #ffffff, #f0f2fa);
+
+  /* --- Elevation Shadows --- */
+  --oa-shadow-subtle: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --oa-shadow-card: 0 10px 28px -14px rgba(15, 23, 42, 0.14);
+  --oa-shadow-floating: 0 18px 40px -16px rgba(15, 23, 42, 0.2);
+  --oa-shadow-modal: 0 28px 64px -20px rgba(15, 23, 42, 0.28);
+
+  /* --- Controlled Glows (Subtle in Light Mode) --- */
+  --oa-glow-indigo: 0 0 0 1px rgba(81, 72, 229, 0.24), 0 8px 22px -10px rgba(81, 72, 229, 0.28);
+  --oa-glow-violet: 0 0 0 1px rgba(147, 51, 234, 0.22), 0 8px 22px -10px rgba(147, 51, 234, 0.24);
+  --oa-glow-cyan: 0 0 0 1px rgba(8, 145, 178, 0.22), 0 8px 22px -10px rgba(8, 145, 178, 0.22);
+}
+
+/* --- Non-theme Design Tokens --- */
+:root {
+  /* Spacing rhythm */
+  --oa-space-section-y: clamp(3rem, 6vw, 5.5rem);
+  --oa-space-gutter: clamp(1rem, 3vw, 2rem);
+  --oa-space-card: clamp(1rem, 2vw, 1.5rem);
+
+  /* Radii */
+  --oa-radius-sm: 0.5rem;
+  --oa-radius-md: 0.75rem;
+  --oa-radius-lg: 1rem;
+  --oa-radius-xl: 1.5rem;
+  --oa-radius-pill: 9999px;
+
+  /* Fluid Typography */
+  --oa-text-display: clamp(2.15rem, 4.4vw, 3.75rem);
+  --oa-text-h1: clamp(1.75rem, 3.2vw, 2.75rem);
+  --oa-text-h2: clamp(1.375rem, 2.2vw, 2rem);
+  --oa-text-h3: clamp(1.125rem, 1.5vw, 1.375rem);
+  --oa-text-body: 0.9375rem;
+  --oa-text-caption: 0.75rem;
+
+  /* Motion */
+  --oa-duration-fast: 150ms;
+  --oa-duration-standard: 240ms;
+  --oa-duration-slow: 420ms;
+  --oa-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --oa-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --oa-container-max: 80rem;
+  --oa-header-height: 4rem;
+
+  /* Safe-area insets (Capacitor / notched displays) */
+  --oa-safe-top: env(safe-area-inset-top, 0px);
+  --oa-safe-right: env(safe-area-inset-right, 0px);
+  --oa-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --oa-safe-left: env(safe-area-inset-left, 0px);
+
+  /* Z-index layers */
+  --oa-z-header: 40;
+  --oa-z-dropdown: 50;
+  --oa-z-overlay: 60;
+  --oa-z-modal: 70;
+  --oa-z-toast: 80;
+}
